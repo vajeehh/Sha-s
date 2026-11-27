@@ -34,7 +34,8 @@ export default function Cart() {
 
         return primaryImage.startsWith("http")
             ? primaryImage
-            : `http://127.0.0.1:8000${primaryImage}`;
+            : `http://
+            ${primaryImage}`;
     };
 
     // Empty Cart

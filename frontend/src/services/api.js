@@ -6,7 +6,7 @@ import axios from "axios";
 // ======================================================
 
 const api = axios.create({
-    baseURL: "http://127.0.0.1:8000/api/",
+    baseURL: "https://sha-s-production.up.railway.app/api/",
 });
 
 // ======================================================
@@ -107,7 +107,7 @@ api.interceptors.response.use(
 
             // Request a new access token
             const response = await axios.post(
-                "http://127.0.0.1:8000/api/owner/refresh/",
+                "https://sha-s-production.up.railway.app/api/owner/refresh/",
                 {
                     refresh: refreshToken,
                 }

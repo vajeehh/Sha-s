@@ -573,7 +573,7 @@ export default function OwnerDashboard() {
                                         src={
                                             product.image.startsWith("http")
                                                 ? product.image
-                                                : `http://127.0.0.1:8000${product.image}`
+                                                : `https://sha-s-production.up.railway.app${product.image}`
                                         }
                                         alt={product.name}
                                     />
