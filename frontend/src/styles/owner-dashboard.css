@@ -1,0 +1,246 @@
+/* =========================================
+   SHA'S OWNER DASHBOARD
+========================================= */
+
+.owner-dashboard-layout {
+    min-height: 100vh;
+    display: flex;
+    background: #f8f6f2;
+    color: #35251d;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.owner-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #302119;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    padding: 25px 18px;
+    box-sizing: border-box;
+}
+
+.owner-sidebar-brand {
+    padding: 12px 10px 35px;
+}
+
+.owner-sidebar-brand h2 {
+    margin: 0;
+    font-size: 32px;
+    font-family: Georgia, serif;
+    color: #e7c69a;
+}
+
+.owner-sidebar-brand span {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b7a397;
+}
+
+/* Sidebar section */
+
+.owner-sidebar-label {
+    display: block;
+    font-size: 11px;
+    color: #9c887a;
+    letter-spacing: 2px;
+    margin: 10px 10px 15px;
+}
+
+/* Navigation */
+
+.owner-nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #d6c7bd;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    transition: 0.25s ease;
+}
+
+.owner-nav-item:hover {
+    background: #49352b;
+    color: #fff;
+}
+
+.owner-nav-item.active {
+    background: #b78b5e;
+    color: #fff;
+}
+
+/* Sidebar footer */
+
+.owner-sidebar-bottom {
+    margin-top: auto;
+}
+
+.owner-logout-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #d6c7bd;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.owner-logout-button:hover {
+    background: #49352b;
+    color: #ffb4a7;
+}
+
+/* =========================================
+   MAIN AREA
+========================================= */
+
+.owner-main-content {
+    width: calc(100% - 260px);
+    margin-left: 260px;
+    min-height: 100vh;
+}
+
+.owner-topbar {
+    padding: 28px 35px;
+    border-bottom: 1px solid #e8e1d8;
+    background: #fff;
+}
+
+.owner-topbar-subtitle {
+    font-size: 12px;
+    color: #a07b59;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.owner-topbar h1 {
+    font-size: 28px;
+    margin: 8px 0 0;
+    font-family: Georgia, serif;
+}
+
+.owner-content-area {
+    padding: 30px;
+}
+
+/* =========================================
+   PLACEHOLDER MODULES
+========================================= */
+
+.owner-coming-soon {
+    background: white;
+    border: 1px solid #e9e1d8;
+    padding: 35px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.owner-coming-soon h2 {
+    font-family: Georgia, serif;
+    color: #6a4631;
+}
+
+.owner-coming-soon p {
+    color: #8a786a;
+}
+
+/* =========================================
+   MOBILE HEADER
+========================================= */
+
+.owner-mobile-header {
+    display: none;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .owner-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .owner-sidebar.owner-sidebar-open {
+        transform: translateX(0);
+    }
+
+    .owner-main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .owner-mobile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        background: #302119;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 90;
+    }
+
+    .owner-mobile-header h2 {
+        font-family: Georgia, serif;
+        color: #e7c69a;
+        margin: 0;
+    }
+
+    .owner-menu-toggle {
+        background: transparent;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+
+    .owner-topbar {
+        padding: 22px;
+    }
+
+    .owner-content-area {
+        padding: 18px;
+    }
+
+    .owner-sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 95;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .owner-topbar h1 {
+        font-size: 23px;
+    }
+
+    .owner-content-area {
+        padding: 12px;
+    }
+}

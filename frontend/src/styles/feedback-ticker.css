@@ -1,0 +1,189 @@
+/* =========================================================
+   SHA'S MINIMAL CUSTOMER FEEDBACK
+   No cards / no boxes / no individual backgrounds
+   ========================================================= */
+
+.shas-feedback-ticker {
+    background: #f5eee5;
+    color: #38251e;
+    padding: 40px 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(120, 90, 65, 0.10);
+}
+
+
+/* HEADING */
+
+.shas-feedback-heading {
+    text-align: center;
+    padding: 0 15px;
+    margin-bottom: 25px;
+}
+
+.shas-feedback-eyebrow {
+    display: block;
+    color: #b48b60;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.shas-feedback-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 400;
+    margin: 0;
+    color: #38251e;
+}
+
+.shas-feedback-heading h2 em {
+    color: #b48b60;
+    font-weight: 400;
+}
+
+
+/* TICKER WRAPPER */
+
+.shas-feedback-track-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+
+/* TRACK */
+
+.shas-feedback-track {
+    display: flex;
+    width: max-content;
+    animation: shasFeedbackMotion 45s linear infinite;
+}
+
+.shas-feedback-track-wrapper:hover .shas-feedback-track {
+    animation-play-state: paused;
+}
+
+
+/* ITEM */
+
+.shas-feedback-item {
+    width: 320px;
+    min-width: 320px;
+    padding: 15px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-right: 1px solid rgba(180, 139, 96, 0.25);
+}
+
+
+/* CONTENT */
+
+.shas-feedback-item-content {
+    text-align: center;
+}
+
+
+/* STARS */
+
+.shas-feedback-stars {
+    color: #b48b60;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+
+/* REVIEW */
+
+.shas-feedback-message {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #6c4937;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+
+/* CUSTOMER NAME */
+
+.shas-feedback-name {
+    display: block;
+    color: #38251e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* ANIMATION */
+
+@keyframes shasFeedbackMotion {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* TABLET */
+
+@media (max-width: 768px) {
+    .shas-feedback-ticker {
+        padding: 30px 0;
+    }
+
+    .shas-feedback-item {
+        width: 280px;
+        min-width: 280px;
+        padding: 12px 20px;
+    }
+
+    .shas-feedback-track {
+        animation-duration: 35s;
+    }
+
+    .shas-feedback-message {
+        font-size: 14px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .shas-feedback-heading h2 {
+        font-size: 30px;
+    }
+
+    .shas-feedback-item {
+        width: 250px;
+        min-width: 250px;
+        padding: 10px 15px;
+    }
+
+    .shas-feedback-message {
+        font-size: 13px;
+    }
+
+    .shas-feedback-track {
+        animation-duration: 30s;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .shas-feedback-track {
+        animation: none;
+    }
+}

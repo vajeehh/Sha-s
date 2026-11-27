@@ -1,0 +1,754 @@
+/* =========================================================
+   SHA'S PREMIUM HOME PAGE
+   Theme: Warm cream, chocolate, muted gold
+   ========================================================= */
+
+.shas-home {
+    --shas-cream: #f8f4ed;
+    --shas-white: #fffdf9;
+    --shas-brown: #38251e;
+    --shas-brown-light: #6c4937;
+    --shas-gold: #b48b60;
+    --shas-muted: #78675b;
+
+    background: var(--shas-cream);
+    color: var(--shas-brown);
+    overflow: hidden;
+}
+
+.shas-home * {
+    box-sizing: border-box;
+}
+
+.shas-home img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shas-home a {
+    text-decoration: none;
+}
+
+.shas-eyebrow {
+    display: inline-block;
+    color: var(--shas-gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+
+/* =========================================================
+   HERO SECTION
+   ========================================================= */
+
+.shas-hero {
+    position: relative;
+    min-height: 760px;
+    height: 90vh;
+    max-height: 950px;
+    display: flex;
+    align-items: center;
+    background-image:
+        url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=2000&q=90");
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+.shas-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg,
+            rgba(25, 16, 12, 0.82) 0%,
+            rgba(25, 16, 12, 0.60) 43%,
+            rgba(25, 16, 12, 0.12) 100%);
+}
+
+.shas-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 100px 7%;
+    animation: shasHeroReveal 1s ease both;
+}
+
+.hero-eyebrow {
+    color: #dfc09b;
+}
+
+.shas-hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(48px, 7vw, 95px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin: 0 0 25px;
+}
+
+.shas-hero h1 em {
+    color: #e2c29f;
+    font-weight: 400;
+}
+
+.shas-hero-content>p {
+    max-width: 550px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.83);
+    margin-bottom: 35px;
+}
+
+.shas-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.shas-btn-primary,
+.shas-btn-outline,
+.shas-btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 28px;
+    min-height: 54px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.shas-btn-primary {
+    background: #e4c4a1;
+    color: #38251e;
+    border: 1px solid #e4c4a1;
+}
+
+.shas-btn-primary:hover {
+    background: #f3dfc8;
+    transform: translateY(-3px);
+}
+
+.shas-btn-outline {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.shas-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+}
+
+.hero-caption {
+    display: flex;
+    gap: 30px;
+    margin-top: 65px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.hero-side-text {
+    position: absolute;
+    right: 25px;
+    bottom: 60px;
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+
+/* =========================================================
+   INTRODUCTION SECTION
+   ========================================================= */
+
+.shas-intro {
+    max-width: 1300px;
+    margin: auto;
+    padding: 120px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.shas-intro-image {
+    position: relative;
+    height: 550px;
+    overflow: hidden;
+}
+
+.shas-intro-image img {
+    transition: transform 0.8s ease;
+}
+
+.shas-intro-image:hover img {
+    transform: scale(1.05);
+}
+
+.intro-image-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: linear-gradient(transparent,
+            rgba(40, 25, 18, 0.85));
+    color: white;
+}
+
+.intro-image-label span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    color: #e2c29f;
+}
+
+.intro-image-label strong {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.shas-intro-content h2,
+.shas-section-heading h2,
+.celebration-content h2,
+.experience-content h2,
+.final-cta-content h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4.5vw, 65px);
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin: 0 0 25px;
+}
+
+.shas-intro-content h2 em,
+.shas-section-heading h2 em,
+.celebration-content h2 em,
+.experience-content h2 em,
+.final-cta-content h2 em {
+    color: var(--shas-gold);
+    font-weight: 400;
+}
+
+.shas-intro-content p {
+    color: var(--shas-muted);
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.shas-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    color: var(--shas-brown);
+    border-bottom: 1px solid var(--shas-gold);
+    padding-bottom: 8px;
+    transition: gap 0.3s ease;
+}
+
+.shas-text-link:hover {
+    gap: 18px;
+}
+
+
+/* =========================================================
+   OUR PROMISE
+   ========================================================= */
+
+.shas-promise {
+    background: #eee5d9;
+    padding: 110px 7%;
+}
+
+.shas-section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 60px;
+}
+
+.shas-section-heading>p {
+    color: var(--shas-muted);
+    line-height: 1.8;
+}
+
+.shas-promise-grid {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.shas-promise-card {
+    background: rgba(255, 255, 255, 0.62);
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid rgba(180, 139, 96, 0.15);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+    animation: shasFadeUp 0.8s ease both;
+}
+
+.shas-promise-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(56, 37, 30, 0.08);
+}
+
+.promise-icon {
+    width: 65px;
+    height: 65px;
+    border: 1px solid var(--shas-gold);
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--shas-gold);
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        color 0.35s ease;
+}
+
+.shas-promise-card:hover .promise-icon {
+    background: var(--shas-brown);
+    color: white;
+    transform: rotate(-8deg);
+}
+
+.shas-promise-card h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.shas-promise-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--shas-muted);
+}
+
+
+/* =========================================================
+   CELEBRATION SECTION
+   ========================================================= */
+
+.shas-celebration {
+    background: var(--shas-brown);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 650px;
+}
+
+.celebration-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 10%;
+}
+
+.celebration-content h2 {
+    color: #fff;
+}
+
+.celebration-content h2 em {
+    color: #e0bc95;
+}
+
+.celebration-content p {
+    max-width: 500px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.shas-btn-light {
+    align-self: flex-start;
+    color: var(--shas-brown);
+    background: #e4c4a1;
+}
+
+.shas-btn-light:hover {
+    background: #f3dfc8;
+    transform: translateY(-3px);
+}
+
+.celebration-image {
+    height: 100%;
+    min-height: 650px;
+    overflow: hidden;
+}
+
+.celebration-image img {
+    transition: transform 0.8s ease;
+}
+
+.celebration-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* =========================================================
+   EXPERIENCE SECTION
+   ========================================================= */
+
+.shas-experience {
+    max-width: 1300px;
+    margin: auto;
+    padding: 120px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.experience-image {
+    height: 520px;
+    overflow: hidden;
+}
+
+.experience-image img {
+    transition: transform 0.8s ease;
+}
+
+.experience-image:hover img {
+    transform: scale(1.05);
+}
+
+.experience-content p {
+    color: var(--shas-muted);
+    line-height: 2;
+    font-size: 16px;
+}
+
+.experience-signature {
+    margin-top: 40px;
+}
+
+.experience-signature span {
+    display: block;
+    font-size: 13px;
+    color: var(--shas-muted);
+    margin-bottom: 8px;
+}
+
+.experience-signature strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-style: italic;
+    color: var(--shas-gold);
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   FINAL CALL TO ACTION
+   ========================================================= */
+
+.shas-final-cta {
+    position: relative;
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-image:
+        url("https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=2000&q=90");
+    background-size: cover;
+    background-position: center;
+}
+
+.final-cta-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(38, 24, 18, 0.75);
+}
+
+.final-cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    padding: 80px 25px;
+    animation: shasFadeUp 0.8s ease both;
+}
+
+.final-cta-content h2 {
+    color: white;
+}
+
+.final-cta-content h2 em {
+    color: #e4c4a1;
+}
+
+.final-cta-content p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 35px;
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes shasHeroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shasFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   TABLET RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .shas-promise-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shas-intro,
+    .shas-experience {
+        gap: 45px;
+    }
+
+    .shas-intro-image,
+    .experience-image {
+        height: 450px;
+    }
+
+    .celebration-content {
+        padding: 70px 8%;
+    }
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .shas-hero {
+        min-height: 650px;
+        height: 85vh;
+        background-position: 60% center;
+    }
+
+    .shas-hero-overlay {
+        background:
+            linear-gradient(90deg,
+                rgba(25, 16, 12, 0.83),
+                rgba(25, 16, 12, 0.40));
+    }
+
+    .shas-hero-content {
+        padding: 80px 7%;
+    }
+
+    .shas-hero h1 {
+        font-size: clamp(42px, 11vw, 68px);
+        letter-spacing: -1px;
+    }
+
+    .shas-hero-content>p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .hero-caption {
+        margin-top: 45px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero-side-text {
+        display: none;
+    }
+
+    .shas-intro {
+        grid-template-columns: 1fr;
+        padding: 75px 6%;
+        gap: 40px;
+    }
+
+    .shas-intro-image {
+        height: 380px;
+    }
+
+    .shas-intro-content h2,
+    .shas-section-heading h2,
+    .celebration-content h2,
+    .experience-content h2,
+    .final-cta-content h2 {
+        font-size: 42px;
+    }
+
+    .shas-promise {
+        padding: 75px 6%;
+    }
+
+    .shas-promise-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .shas-promise-card {
+        padding: 30px 18px;
+    }
+
+    .shas-promise-card h3 {
+        font-size: 19px;
+    }
+
+    .shas-promise-card p {
+        font-size: 13px;
+    }
+
+    .shas-celebration {
+        grid-template-columns: 1fr;
+    }
+
+    .celebration-content {
+        padding: 75px 7%;
+    }
+
+    .celebration-image {
+        min-height: 400px;
+        height: 400px;
+    }
+
+    .shas-experience {
+        grid-template-columns: 1fr;
+        padding: 75px 6%;
+        gap: 40px;
+    }
+
+    .experience-image {
+        height: 400px;
+    }
+
+    .shas-final-cta {
+        min-height: 450px;
+    }
+
+    .final-cta-content {
+        padding: 70px 7%;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .shas-hero {
+        min-height: 600px;
+    }
+
+    .shas-hero h1 {
+        font-size: 44px;
+    }
+
+    .shas-hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .shas-btn-primary,
+    .shas-btn-outline,
+    .shas-btn-light {
+        width: 100%;
+    }
+
+    .hero-caption {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .shas-intro-image {
+        height: 320px;
+    }
+
+    .shas-promise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shas-promise-card {
+        padding: 35px 25px;
+    }
+
+    .shas-intro-content h2,
+    .shas-section-heading h2,
+    .celebration-content h2,
+    .experience-content h2,
+    .final-cta-content h2 {
+        font-size: 36px;
+    }
+
+    .celebration-image,
+    .experience-image {
+        height: 320px;
+        min-height: 320px;
+    }
+
+    .shas-eyebrow {
+        letter-spacing: 3px;
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shas-home *,
+    .shas-home *::before,
+    .shas-home *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

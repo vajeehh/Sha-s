@@ -1,0 +1,596 @@
+/* =========================================
+   CUSTOMER FEEDBACK FORM
+========================================= */
+
+.feedback-section {
+    padding: 70px 20px;
+    background: #fffaf5;
+}
+
+.feedback-container {
+    max-width: 700px;
+    margin: auto;
+}
+
+.feedback-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.feedback-tag {
+    color: #b45309;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.feedback-heading h2 {
+    font-size: 32px;
+    margin: 12px 0;
+    color: #3b2418;
+}
+
+.feedback-heading p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* Feedback Form */
+
+.feedback-form {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+}
+
+.feedback-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #3b2418;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+
+    border: 1px solid #ddd;
+    border-radius: 10px;
+
+    font: inherit;
+    box-sizing: border-box;
+
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+    outline: none;
+    border-color: #b45309;
+    box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.08);
+}
+
+.feedback-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Rating */
+
+.rating-select {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.rating-star {
+    border: none;
+    background: transparent;
+
+    font-size: 30px;
+    cursor: pointer;
+
+    color: #ccc;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.rating-star:hover {
+    transform: scale(1.15);
+}
+
+.rating-star.active {
+    color: #f59e0b;
+}
+
+/* Submit Button */
+
+.feedback-submit {
+    width: 100%;
+    padding: 14px;
+
+    background: #8b5e3c;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.feedback-submit:hover {
+    background: #6d4228;
+    transform: translateY(-2px);
+}
+
+.feedback-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Feedback Messages */
+
+.feedback-success {
+    color: #15803d;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.feedback-error {
+    color: #dc2626;
+    text-align: center;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   CUSTOMER FEEDBACK TICKER
+========================================= */
+
+.feedback-ticker-section {
+    background: #3b2418;
+    color: white;
+
+    padding: 25px 0;
+    overflow: hidden;
+}
+
+/* Ticker Heading */
+
+.ticker-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+.ticker-heading h3 {
+    display: inline-block;
+
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.ticker-heading span {
+    font-size: 20px;
+}
+
+/* Ticker Wrapper */
+
+.ticker-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Scrolling Track */
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+
+    animation: feedback-scroll 45s linear infinite;
+}
+
+/* Pause Animation on Hover */
+
+.ticker-wrapper:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+/* Individual Feedback */
+
+.ticker-item {
+    min-width: 320px;
+    max-width: 320px;
+
+    padding: 15px 25px;
+    margin-right: 25px;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-sizing: border-box;
+    white-space: normal;
+}
+
+/* Stars */
+
+.ticker-stars {
+    color: #fbbf24;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+/* Message */
+
+.ticker-item p,
+.ticker-message {
+    color: #ffffff;
+
+    line-height: 1.7;
+    font-style: italic;
+
+    margin: 8px 0;
+}
+
+/* Customer Name */
+
+.ticker-item span,
+.ticker-name {
+    color: #f5d0a9;
+    font-weight: 600;
+}
+
+/* Continuous Scrolling */
+
+@keyframes feedback-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* =========================================
+   SHA'S MAIN FOOTER
+========================================= */
+
+.shas-footer {
+    background: #25170f;
+    color: white;
+}
+
+/* Footer Main Content */
+
+.footer-main {
+    padding: 60px 20px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+
+    gap: 40px;
+}
+
+/* Brand */
+
+.footer-brand {
+    max-width: 380px;
+}
+
+.footer-logo {
+    display: inline-block;
+
+    color: #f5d0a9;
+
+    font-size: 36px;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    transition: color 0.3s;
+}
+
+.footer-logo:hover {
+    color: #ffffff;
+}
+
+.footer-brand h2 {
+    color: #f5d0a9;
+}
+
+.footer-description {
+    color: #d6c8be;
+
+    line-height: 1.8;
+    font-size: 14px;
+
+    margin-top: 18px;
+}
+
+/* Social Links */
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.footer-socials a {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #443127;
+    color: white;
+
+    transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+    background: #b8794a;
+    transform: translateY(-3px);
+}
+
+/* Footer Columns */
+
+.footer-column h3 {
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #f5d0a9;
+
+    margin-bottom: 22px;
+}
+
+/* Links */
+
+.footer-column ul {
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column li {
+    margin-bottom: 14px;
+}
+
+.footer-column a {
+    color: #d6c8be;
+
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: all 0.3s ease;
+}
+
+.footer-column a:hover {
+    color: #f5d0a9;
+    padding-left: 5px;
+}
+
+/* Contact Information */
+
+.footer-contact p {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+    margin-bottom: 18px;
+
+    color: #d6c8be;
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+.footer-contact p svg {
+    color: #f5d0a9;
+    flex-shrink: 0;
+}
+
+/* WhatsApp Button */
+
+.footer-whatsapp {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 18px;
+
+    background: #25D366;
+    color: white !important;
+
+    border-radius: 30px;
+
+    font-weight: 600;
+    text-decoration: none !important;
+
+    margin-top: 10px;
+
+    transition: all 0.3s ease;
+}
+
+.footer-whatsapp:hover {
+    background: #1da851;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   FOOTER COPYRIGHT
+========================================= */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-bottom-container {
+    max-width: 1200px;
+    margin: auto;
+
+    padding: 22px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.footer-bottom-container p {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.footer-made {
+    text-align: center;
+}
+
+/* Back To Top Button */
+
+.footer-top-button {
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #b8794a;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.footer-top-button:hover {
+    background: #f5d0a9;
+    color: #25170f;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Tablet */
+
+@media (max-width: 900px) {
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    /* Feedback */
+
+    .feedback-section {
+        padding: 45px 15px;
+    }
+
+    .feedback-form {
+        padding: 20px;
+    }
+
+    .feedback-heading h2 {
+        font-size: 26px;
+    }
+
+    /* Ticker */
+
+    .feedback-ticker-section {
+        padding: 20px 0;
+    }
+
+    .ticker-heading h3 {
+        font-size: 18px;
+    }
+
+    .ticker-item {
+        min-width: 280px;
+        max-width: 280px;
+
+        padding: 12px 18px;
+    }
+
+    /* Footer */
+
+    .footer-main {
+        padding: 45px 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+
+        text-align: center;
+    }
+
+    .footer-brand {
+        max-width: 100%;
+        margin: auto;
+    }
+
+    .footer-logo {
+        font-size: 30px;
+    }
+
+    .footer-socials {
+        justify-content: center;
+    }
+
+    .footer-contact p {
+        justify-content: center;
+    }
+
+    .footer-whatsapp {
+        justify-content: center;
+    }
+
+    /* Copyright */
+
+    .footer-bottom-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
