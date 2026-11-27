@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-7+ro9#8lm+-++n+6na_w$0g!hug4^b^-5qx#$#jtyftp8+h6nn
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'sha-s-production.up.railway.app',
+    'localhost',
+    '127.0.0.1',
+]
 
 
 # Application definition
