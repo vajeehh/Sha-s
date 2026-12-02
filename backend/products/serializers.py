@@ -1,13 +1,19 @@
+
 from rest_framework import serializers
 from .models import Product, ProductImage
 
 
 class ProductImageSerializer(serializers.ModelSerializer):
 
+    product = serializers.PrimaryKeyRelatedField(
+        queryset=Product.objects.all()
+    )
+
     class Meta:
         model = ProductImage
         fields = [
             'id',
+            'product',
             'image',
             'alt_text',
             'is_primary',
@@ -18,7 +24,11 @@ class ProductImageSerializer(serializers.ModelSerializer):
 
 class ProductSerializer(serializers.ModelSerializer):
 
-    images = ProductImageSerializer(many=True, read_only=True)
+    images = ProductImageSerializer(
+        many=True,
+        read_only=True
+    )
+
     category_name = serializers.CharField(
         source='category.name',
         read_only=True
@@ -42,6 +52,7 @@ class ProductSerializer(serializers.ModelSerializer):
             'created_at',
             'updated_at'
         ]
+
         read_only_fields = [
             'id',
             'slug',

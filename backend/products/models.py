@@ -31,7 +31,7 @@ class Product(models.Model):
         decimal_places=2
     )
 
-    # Discounted price (optional)
+    # Discounted price
     offer_price = models.DecimalField(
         max_digits=10,
         decimal_places=2,
@@ -109,6 +109,31 @@ class ProductImage(models.Model):
 
     # Image creation timestamp
     created_at = models.DateTimeField(auto_now_add=True)
+
+    # Automatically manage primary image
+    def save(self, *args, **kwargs):
+
+        if self.is_primary:
+
+            ProductImage.objects.filter(
+                product=self.product,
+                is_primary=True
+            ).exclude(
+                pk=self.pk
+            ).update(
+                is_primary=False
+            )
+
+        elif not ProductImage.objects.filter(
+            product=self.product,
+            is_primary=True
+        ).exclude(
+            pk=self.pk
+        ).exists():
+
+            self.is_primary = True
+
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.product.name} Image"
