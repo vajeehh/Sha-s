@@ -1,4 +1,6 @@
 
+from django.db.models.deletion import ProtectedError
+
 from rest_framework import viewsets, filters, status
 from rest_framework.response import Response
 
@@ -9,6 +11,7 @@ from rest_framework.parsers import (
 )
 
 from .models import Product, ProductImage
+
 from .serializers import (
     ProductSerializer,
     ProductImageSerializer
@@ -65,22 +68,54 @@ class ProductViewSet(viewsets.ModelViewSet):
         return queryset.filter(is_active=True)
 
     # --------------------------------------------------------
-    # PERMANENT PRODUCT DELETE
-    # Only authorized owner can delete
+    # PRODUCT DELETE
+    #
+    # No existing orders:
+    #     Permanently delete product
+    #
+    # Existing protected orders:
+    #     Archive product (is_active=False)
+    #
+    # Preserve historical order records
     # --------------------------------------------------------
 
     def destroy(self, request, *args, **kwargs):
 
         product = self.get_object()
 
-        product.delete()
+        try:
 
-        return Response(
-            {
-                "message": "Product deleted permanently."
-            },
-            status=status.HTTP_200_OK
-        )
+            product.delete()
+
+            return Response(
+                {
+                    "deleted": True,
+                    "archived": False,
+                    "message": "Product deleted permanently."
+                },
+                status=status.HTTP_200_OK
+            )
+
+        except ProtectedError:
+
+            # Preserve products linked to historical orders
+            product.is_active = False
+
+            product.save(
+                update_fields=['is_active']
+            )
+
+            return Response(
+                {
+                    "deleted": False,
+                    "archived": True,
+                    "message": (
+                        "This product is linked to existing orders. "
+                        "It has been archived to preserve order history."
+                    )
+                },
+                status=status.HTTP_200_OK
+            )
 
 
 # ============================================================
