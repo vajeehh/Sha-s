@@ -1,3 +1,4 @@
+
 from rest_framework import viewsets, filters, status
 from rest_framework.response import Response
 
@@ -64,24 +65,19 @@ class ProductViewSet(viewsets.ModelViewSet):
         return queryset.filter(is_active=True)
 
     # --------------------------------------------------------
-    # SAFE PRODUCT DELETE
-    # Soft delete to protect historical order records
+    # PERMANENT PRODUCT DELETE
+    # Only authorized owner can delete
     # --------------------------------------------------------
 
     def destroy(self, request, *args, **kwargs):
 
         product = self.get_object()
 
-        # Deactivate instead of permanently deleting
-        product.is_active = False
-
-        product.save(
-            update_fields=['is_active']
-        )
+        product.delete()
 
         return Response(
             {
-                "message": "Product deactivated successfully."
+                "message": "Product deleted permanently."
             },
             status=status.HTTP_200_OK
         )
