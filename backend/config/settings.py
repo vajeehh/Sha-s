@@ -194,9 +194,13 @@ USE_TZ = True
 # STATIC FILES
 # --------------------------------------------------
 
-STATIC_URL = 'static/'
+# MEDIA FILES
 
+MEDIA_URL = '/media/'
 
+MEDIA_ROOT = Path('/app/media') if os.getenv('RAILWAY_ENVIRONMENT') else Path(
+    os.getenv('MEDIA_ROOT', str(BASE_DIR / 'media'))
+)
 # --------------------------------------------------
 # EMAIL CONFIGURATION
 # --------------------------------------------------
