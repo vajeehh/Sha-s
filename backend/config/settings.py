@@ -241,3 +241,4 @@ REST_FRAMEWORK = {
 
     'PAGE_SIZE': 12,
 }
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

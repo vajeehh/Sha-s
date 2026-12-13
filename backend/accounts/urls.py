@@ -8,23 +8,19 @@ from .views import (
 )
 
 urlpatterns = [
-
     path(
         "register/",
         CustomerRegisterAPIView.as_view(),
         name="customer-register"
     ),
-
     path(
         "login/",
         CustomerLoginView.as_view(),
         name="customer-login"
     ),
-
     path(
         "refresh/",
         TokenRefreshView.as_view(),
         name="customer-refresh"
     ),
-
 ]

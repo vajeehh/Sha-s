@@ -36,6 +36,8 @@ class CustomerRegisterAPIView(generics.CreateAPIView):
                     "id": user.id,
                     "username": user.username,
                     "email": user.email,
+                    "first_name": user.first_name,
+                    "last_name": user.last_name,
                 },
             },
             status=status.HTTP_201_CREATED
@@ -49,6 +51,7 @@ class CustomerRegisterAPIView(generics.CreateAPIView):
 class CustomerLoginView(TokenObtainPairView):
 
     serializer_class = CustomerTokenSerializer
+    permission_classes = [AllowAny]
 
 
 # =====================================================
@@ -58,3 +61,4 @@ class CustomerLoginView(TokenObtainPairView):
 class OwnerLoginView(TokenObtainPairView):
 
     serializer_class = OwnerTokenSerializer
+    permission_classes = [AllowAny]
