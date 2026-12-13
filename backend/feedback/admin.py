@@ -1,4 +1,3 @@
-
 from django.contrib import admin
 from .models import CustomerFeedback
 
@@ -24,8 +23,6 @@ class CustomerFeedbackAdmin(admin.ModelAdmin):
         "message",
     )
 
-    list_editable = (
-        "is_approved",
-    )
+    list_editable = ("is_approved",)
 
-    ordering = ("-created_at",)
+    readonly_fields = ("created_at",)

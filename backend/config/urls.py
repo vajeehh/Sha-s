@@ -76,10 +76,10 @@ urlpatterns = [
     ),
 
     # Feedback
-    path(
-        'api/feedback/',
-        include('feedback.urls')
-    ),
+     path("api/feedback/", include("feedback.urls")),
+
+# Customer Authentication
+path('api/customer/',include('accounts.urls')),
 
 ]
 

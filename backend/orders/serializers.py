@@ -2,15 +2,16 @@
 from decimal import Decimal
 
 from django.db import transaction
+
 from rest_framework import serializers
 
 from products.models import Product
 from .models import Order, OrderItem
 
 
-# ------------------------------------------
-# CUSTOMER CHECKOUT INPUT SERIALIZER
-# ------------------------------------------
+# ============================================================
+# ORDER ITEM INPUT
+# ============================================================
 
 class OrderItemInputSerializer(serializers.Serializer):
 
@@ -18,10 +19,16 @@ class OrderItemInputSerializer(serializers.Serializer):
     quantity = serializers.IntegerField(min_value=1)
 
 
+# ============================================================
+# CUSTOMER CHECKOUT SERIALIZER
+# ============================================================
+
 class OrderCreateSerializer(serializers.Serializer):
 
     full_name = serializers.CharField(max_length=150)
+
     phone = serializers.CharField(max_length=15)
+
     email = serializers.EmailField(
         required=False,
         allow_blank=True
@@ -32,6 +39,10 @@ class OrderCreateSerializer(serializers.Serializer):
     )
 
     items = OrderItemInputSerializer(many=True)
+
+    # --------------------------------------------------------
+    # PHONE VALIDATION
+    # --------------------------------------------------------
 
     def validate_phone(self, value):
 
@@ -48,6 +59,10 @@ class OrderCreateSerializer(serializers.Serializer):
             )
 
         return phone
+
+    # --------------------------------------------------------
+    # ITEM VALIDATION
+    # --------------------------------------------------------
 
     def validate_items(self, items):
 
@@ -67,8 +82,15 @@ class OrderCreateSerializer(serializers.Serializer):
 
         return items
 
+    # --------------------------------------------------------
+    # CREATE ORDER
+    # --------------------------------------------------------
+
     @transaction.atomic
     def create(self, validated_data):
+
+        # Logged-in customer is supplied by the API view
+        user = validated_data.pop("user")
 
         items_data = validated_data.pop("items")
 
@@ -76,7 +98,7 @@ class OrderCreateSerializer(serializers.Serializer):
             item["product_id"] for item in items_data
         ]
 
-        # Lock products during order processing
+        # Lock products during checkout
         products = Product.objects.select_for_update().filter(
             id__in=product_ids,
             is_active=True
@@ -86,12 +108,13 @@ class OrderCreateSerializer(serializers.Serializer):
             product.id: product for product in products
         }
 
-        # Verify products
+        # Check product availability
         for item in items_data:
 
             product_id = item["product_id"]
 
             if product_id not in products_map:
+
                 raise serializers.ValidationError({
                     "items": (
                         f"Product ID {product_id} "
@@ -99,13 +122,14 @@ class OrderCreateSerializer(serializers.Serializer):
                     )
                 })
 
-        # Verify stock
+        # Check stock
         for item in items_data:
 
             product = products_map[item["product_id"]]
             quantity = item["quantity"]
 
             if product.stock < quantity:
+
                 raise serializers.ValidationError({
                     "items": (
                         f"Insufficient stock for "
@@ -114,12 +138,14 @@ class OrderCreateSerializer(serializers.Serializer):
                     )
                 })
 
-        # Create order
+        # Create customer-linked order
         order = Order.objects.create(
+            user=user,
             **validated_data
         )
 
         order_items = []
+
         total_amount = Decimal("0.00")
 
         for item in items_data:
@@ -127,7 +153,7 @@ class OrderCreateSerializer(serializers.Serializer):
             product = products_map[item["product_id"]]
             quantity = item["quantity"]
 
-            # Determine selling price
+            # Selling price
             selling_price = (
                 product.offer_price
                 if product.offer_price is not None
@@ -137,7 +163,7 @@ class OrderCreateSerializer(serializers.Serializer):
 
             subtotal = selling_price * quantity
 
-            # Store price snapshots
+            # Save product snapshot
             order_items.append(
                 OrderItem(
                     order=order,
@@ -159,7 +185,7 @@ class OrderCreateSerializer(serializers.Serializer):
                 update_fields=["stock"]
             )
 
-        # Save all order items
+        # Save order items
         OrderItem.objects.bulk_create(order_items)
 
         # Update order total
@@ -172,13 +198,64 @@ class OrderCreateSerializer(serializers.Serializer):
         return order
 
 
-# ------------------------------------------
-# OWNER DASHBOARD - ORDER ITEM SERIALIZER
-# ------------------------------------------
+# ============================================================
+# CUSTOMER ORDER ITEM SERIALIZER
+# Never expose internal cost price
+# ============================================================
+
+class CustomerOrderItemSerializer(serializers.ModelSerializer):
+
+    class Meta:
+
+        model = OrderItem
+
+        fields = [
+            "product_name",
+            "quantity",
+            "unit_price",
+            "subtotal",
+        ]
+
+
+# ============================================================
+# CUSTOMER ORDER SERIALIZER
+# ============================================================
+
+class CustomerOrderSerializer(serializers.ModelSerializer):
+
+    items = CustomerOrderItemSerializer(
+        many=True,
+        read_only=True
+    )
+
+    class Meta:
+
+        model = Order
+
+        fields = [
+            "id",
+            "order_number",
+            "full_name",
+            "phone",
+            "email",
+            "payment_method",
+            "payment_status",
+            "order_status",
+            "total_amount",
+            "created_at",
+            "updated_at",
+            "items",
+        ]
+
+
+# ============================================================
+# OWNER ORDER ITEM SERIALIZER
+# ============================================================
 
 class OwnerOrderItemSerializer(serializers.ModelSerializer):
 
     class Meta:
+
         model = OrderItem
 
         fields = [
@@ -190,9 +267,9 @@ class OwnerOrderItemSerializer(serializers.ModelSerializer):
         ]
 
 
-# ------------------------------------------
-# OWNER DASHBOARD - ORDER SERIALIZER
-# ------------------------------------------
+# ============================================================
+# OWNER ORDER SERIALIZER
+# ============================================================
 
 class OwnerOrderSerializer(serializers.ModelSerializer):
 
@@ -202,6 +279,7 @@ class OwnerOrderSerializer(serializers.ModelSerializer):
     )
 
     class Meta:
+
         model = Order
 
         fields = [

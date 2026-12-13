@@ -1,0 +1,24 @@
+[
+{
+  "model": "products.productimage",
+  "pk": 1,
+  "fields": {
+    "product": 3,
+    "image": "products/kunafa_1TxMgc2.jpg",
+    "alt_text": "Kunafa",
+    "is_primary": true,
+    "created_at": "2026-11-27T17:01:52.858Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 2,
+  "fields": {
+    "product": 4,
+    "image": "products/kunafa_iKAiZwE_8OQZm2D.jpg",
+    "alt_text": "Kunafa",
+    "is_primary": true,
+    "created_at": "2026-11-27T17:01:52.901Z"
+  }
+}
+]

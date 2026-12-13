@@ -1,33 +1,47 @@
 
 # ============================================================
-# SHA'S PLACE - ORDER VIEWS
+# SHA'S - SECURE ORDER MANAGEMENT
+# Customer-specific orders
+# Owner-only order management
 # ============================================================
 
 from decimal import Decimal
 
-from django.db.models import Sum, F, Q, DecimalField, ExpressionWrapper
+from django.db.models import (
+    Sum,
+    F,
+    Q,
+    DecimalField,
+    ExpressionWrapper,
+    Count,
+)
 from django.db.models.functions import TruncDay
 
 from rest_framework.views import APIView
-from rest_framework.permissions import AllowAny, IsAdminUser
+from rest_framework.permissions import (
+    IsAuthenticated,
+    IsAdminUser,
+)
 from rest_framework.response import Response
 from rest_framework import status
 
 from .models import Order
+
 from .serializers import (
     OrderCreateSerializer,
+    CustomerOrderSerializer,
     OwnerOrderSerializer,
 )
 
 
 # ============================================================
-# CUSTOMER CHECKOUT
+# 1. CUSTOMER CHECKOUT
+# Only logged-in customers can place orders
 # ============================================================
 
 class OrderCreateAPIView(APIView):
 
-    permission_classes = [AllowAny]
-    authentication_classes = []
+    permission_classes = [IsAuthenticated]
 
     def post(self, request):
 
@@ -37,7 +51,10 @@ class OrderCreateAPIView(APIView):
 
         if serializer.is_valid():
 
-            order = serializer.save()
+            # Connect order to logged-in customer
+            order = serializer.save(
+                user=request.user
+            )
 
             return Response(
                 {
@@ -56,7 +73,73 @@ class OrderCreateAPIView(APIView):
 
 
 # ============================================================
-# OWNER ORDERS
+# 2. CUSTOMER ORDER HISTORY
+# Customer can see only their own orders
+# ============================================================
+
+class CustomerOrdersListAPIView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        orders = Order.objects.filter(
+            user=request.user
+        ).prefetch_related(
+            "items"
+        ).order_by("-created_at")
+
+        serializer = CustomerOrderSerializer(
+            orders,
+            many=True
+        )
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK
+        )
+
+
+# ============================================================
+# 3. CUSTOMER ORDER DETAIL
+# Customer cannot access another customer's order
+# ============================================================
+
+class CustomerOrderDetailAPIView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, pk):
+
+        try:
+
+            order = Order.objects.prefetch_related(
+                "items"
+            ).get(
+                pk=pk,
+                user=request.user
+            )
+
+        except Order.DoesNotExist:
+
+            return Response(
+                {
+                    "error": "Order not found."
+                },
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        serializer = CustomerOrderSerializer(order)
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK
+        )
+
+
+# ============================================================
+# 4. OWNER ORDERS
+# Owner can view all customers' orders
 # ============================================================
 
 class OwnerOrdersListAPIView(APIView):
@@ -87,11 +170,15 @@ class OwnerOrdersListAPIView(APIView):
             many=True
         )
 
-        return Response(serializer.data)
+        return Response(
+            serializer.data,
+            status=status.HTTP_200_OK
+        )
 
 
 # ============================================================
-# AUTOMATIC MONTHLY FINANCIAL REPORT
+# 5. MONTHLY FINANCIAL REPORT
+# Owner-only monthly sales and profit
 # ============================================================
 
 class MonthlyProfitAPIView(APIView):
@@ -106,7 +193,9 @@ class MonthlyProfitAPIView(APIView):
         if not month or not year:
 
             return Response(
-                {"error": "Month and year are required."},
+                {
+                    "error": "Month and year are required."
+                },
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -115,25 +204,25 @@ class MonthlyProfitAPIView(APIView):
             month = int(month)
             year = int(year)
 
-            if month < 1 or month > 12:
+            if month < 1 or month > 12 or year < 2000:
 
                 return Response(
-                    {"error": "Invalid month."},
+                    {
+                        "error": "Invalid month or year."
+                    },
                     status=status.HTTP_400_BAD_REQUEST
                 )
 
         except (ValueError, TypeError):
 
             return Response(
-                {"error": "Invalid month or year."},
+                {
+                    "error": "Invalid month or year."
+                },
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        # ----------------------------------------------------
-        # ALL ORDERS FOR THE SELECTED MONTH
-        # No order_status or payment_status restriction
-        # ----------------------------------------------------
-
+        # All orders for selected month
         orders = Order.objects.filter(
             created_at__month=month,
             created_at__year=year
@@ -147,7 +236,10 @@ class MonthlyProfitAPIView(APIView):
             total=Sum("total_amount")
         )
 
-        sales = sales_result["total"] or Decimal("0.00")
+        sales = (
+            sales_result["total"]
+            or Decimal("0.00")
+        )
 
         # ----------------------------------------------------
         # PRODUCT COST
@@ -159,7 +251,7 @@ class MonthlyProfitAPIView(APIView):
                     F("items__cost_price") *
                     F("items__quantity"),
                     output_field=DecimalField(
-                        max_digits=12,
+                        max_digits=14,
                         decimal_places=2
                     )
                 )
@@ -203,18 +295,15 @@ class MonthlyProfitAPIView(APIView):
 
         daily_sales = (
             orders
-            .annotate(day=TruncDay("created_at"))
+            .annotate(
+                day=TruncDay("created_at")
+            )
             .values("day")
             .annotate(
                 daily_total=Sum("total_amount"),
-                daily_orders=Sum(
-                    ExpressionWrapper(
-                        F("id") * 0 + 1,
-                        output_field=DecimalField(
-                            max_digits=12,
-                            decimal_places=0
-                        )
-                    )
+                daily_orders=Count(
+                    "id",
+                    distinct=True
                 )
             )
             .order_by("day")
@@ -226,10 +315,13 @@ class MonthlyProfitAPIView(APIView):
 
             daily_data.append(
                 {
-                    "date": item["day"].strftime("%Y-%m-%d"),
+                    "date": item["day"].strftime(
+                        "%Y-%m-%d"
+                    ),
                     "sales": float(
                         item["daily_total"] or 0
                     ),
+                    "orders": item["daily_orders"],
                 }
             )
 
@@ -253,8 +345,8 @@ class MonthlyProfitAPIView(APIView):
 
 
 # ============================================================
-# OWNER ORDER STATUS UPDATE
-# Retained for compatibility with existing API
+# 6. OWNER ORDER STATUS UPDATE
+# Only owner/admin can update order status
 # ============================================================
 
 class OwnerOrderStatusUpdateAPIView(APIView):
@@ -270,7 +362,9 @@ class OwnerOrderStatusUpdateAPIView(APIView):
         except Order.DoesNotExist:
 
             return Response(
-                {"error": "Order not found."},
+                {
+                    "error": "Order not found."
+                },
                 status=status.HTTP_404_NOT_FOUND
             )
 
@@ -286,27 +380,37 @@ class OwnerOrderStatusUpdateAPIView(APIView):
             "paid",
         ]
 
+        # Update order status
         if "order_status" in request.data:
 
-            value = request.data.get("order_status")
+            value = request.data.get(
+                "order_status"
+            )
 
             if value not in valid_order_statuses:
 
                 return Response(
-                    {"error": "Invalid order status."},
+                    {
+                        "error": "Invalid order status."
+                    },
                     status=status.HTTP_400_BAD_REQUEST
                 )
 
             order.order_status = value
 
+        # Update payment status
         if "payment_status" in request.data:
 
-            value = request.data.get("payment_status")
+            value = request.data.get(
+                "payment_status"
+            )
 
             if value not in valid_payment_statuses:
 
                 return Response(
-                    {"error": "Invalid payment status."},
+                    {
+                        "error": "Invalid payment status."
+                    },
                     status=status.HTTP_400_BAD_REQUEST
                 )
 

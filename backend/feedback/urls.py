@@ -1,11 +1,7 @@
-
 from django.urls import path
-from .views import FeedbackListCreateAPIView
+from .views import FeedbackCreateView, FeedbackListView
 
 urlpatterns = [
-    path(
-        "",
-        FeedbackListCreateAPIView.as_view(),
-        name="feedback-list-create",
-    ),
+    path("", FeedbackCreateView.as_view(), name="feedback-create"),
+    path("list/", FeedbackListView.as_view(), name="feedback-list"),
 ]

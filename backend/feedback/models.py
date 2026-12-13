@@ -4,21 +4,16 @@ from django.db import models
 
 class CustomerFeedback(models.Model):
 
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=150)
 
-    message = models.TextField(max_length=1000)
+    rating = models.PositiveSmallIntegerField()
 
-    rating = models.PositiveSmallIntegerField(
-        default=5
-    )
+    message = models.TextField()
 
-    is_approved = models.BooleanField(
-        default=True
-    )
+    # Owner approval for customer feedback
+    is_approved = models.BooleanField(default=False)
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.name} - {self.rating} Stars"

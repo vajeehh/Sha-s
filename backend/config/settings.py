@@ -194,11 +194,22 @@ USE_TZ = True
 # STATIC FILES
 # --------------------------------------------------
 
+# --------------------------------------------------
+# STATIC FILES
+# --------------------------------------------------
+
+STATIC_URL = '/static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+
+# --------------------------------------------------
 # MEDIA FILES
+# --------------------------------------------------
 
 MEDIA_URL = '/media/'
 
-MEDIA_ROOT = Path('/app/media') if os.getenv('RAILWAY_ENVIRONMENT') else Path(
+MEDIA_ROOT = Path(
     os.getenv('MEDIA_ROOT', str(BASE_DIR / 'media'))
 )
 # --------------------------------------------------

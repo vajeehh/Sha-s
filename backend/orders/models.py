@@ -1,6 +1,8 @@
 
 from django.db import models
+from django.conf import settings
 from django.utils import timezone
+
 from products.models import Product
 
 
@@ -30,6 +32,16 @@ class Order(models.Model):
     order_number = models.CharField(
         max_length=20,
         unique=True,
+        blank=True
+    )
+
+    # Customer account relationship
+    # Nullable to preserve existing orders
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="orders",
+        null=True,
         blank=True
     )
 
@@ -119,7 +131,7 @@ class OrderItem(models.Model):
         decimal_places=2
     )
 
-    # Cost price snapshot for profit calculation
+    # Cost price snapshot
     cost_price = models.DecimalField(
         max_digits=10,
         decimal_places=2,
