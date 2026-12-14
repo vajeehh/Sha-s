@@ -1,0 +1,356 @@
+/* =========================================================
+   SHA'S ABOUT PAGE
+   Forest Green + White Theme
+========================================================= */
+
+.shas-about-page {
+    background: #EAF4EC;
+    color: #143B2A;
+}
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.shas-about-hero {
+    padding: 90px 20px;
+    text-align: center;
+    background: #FFFFFF;
+}
+
+.shas-about-label {
+    display: inline-block;
+    background: #EAF4EC;
+    color: #164E38;
+    padding: 9px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.shas-about-hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 800;
+    color: #143B2A;
+    margin-bottom: 22px;
+}
+
+.shas-about-hero p {
+    max-width: 750px;
+    margin: 0 auto;
+    color: #64796B;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   STORY SECTION
+========================================================= */
+
+.shas-about-story {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 85px 25px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.shas-about-story-content {
+    max-width: 650px;
+}
+
+.shas-about-section-label {
+    display: inline-block;
+    color: #27864D;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.shas-about-story-content h2 {
+    color: #143B2A;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.shas-about-story-content p {
+    color: #64796B;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   SHOP BUTTON
+========================================================= */
+
+.shas-about-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 15px 30px;
+    background: #164E38;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.shas-about-button:hover {
+    background: #143B2A;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(20, 59, 42, 0.15);
+}
+
+/* =========================================================
+   STORY CARD
+========================================================= */
+
+.shas-about-story-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E7D8;
+    border-radius: 28px;
+    padding: 45px 35px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(20, 59, 42, 0.05);
+}
+
+.shas-about-story-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #EAF4EC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    margin: 0 auto 25px;
+}
+
+.shas-about-story-card h3 {
+    color: #164E38;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.shas-about-story-card p {
+    color: #64796B;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.shas-about-story-divider {
+    height: 1px;
+    background: #D5E7D8;
+    margin: 25px 0;
+}
+
+.shas-about-story-card>span {
+    color: #27864D;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   VALUES SECTION
+========================================================= */
+
+.shas-about-values {
+    background: #FFFFFF;
+    padding: 85px 25px;
+}
+
+.shas-about-values-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.shas-about-values-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.shas-about-values-heading h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #143B2A;
+    margin-bottom: 15px;
+}
+
+.shas-about-values-heading p {
+    color: #64796B;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   VALUES GRID
+========================================================= */
+
+.shas-about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.shas-about-value-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E7D8;
+    border-radius: 22px;
+    padding: 30px 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.shas-about-value-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(20, 59, 42, 0.08);
+    border-color: #27864D;
+}
+
+.shas-about-value-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    background: #EAF4EC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 22px;
+}
+
+.shas-about-value-card h3 {
+    color: #164E38;
+    font-size: 20px;
+    font-weight: 750;
+    margin-bottom: 15px;
+}
+
+.shas-about-value-card p {
+    color: #64796B;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   FINAL CTA
+========================================================= */
+
+.shas-about-cta {
+    padding: 85px 25px;
+    background: #164E38;
+    text-align: center;
+}
+
+.shas-about-cta-content {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.shas-about-cta h2 {
+    color: #FFFFFF;
+    font-size: 38px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.shas-about-cta p {
+    color: #E0EEE4;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.shas-about-cta-button {
+    display: inline-block;
+    background: #FFFFFF;
+    color: #164E38;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.shas-about-cta-button:hover {
+    background: #EAF4EC;
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1000px) {
+    .shas-about-values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shas-about-story {
+        gap: 35px;
+    }
+}
+
+@media (max-width: 768px) {
+    .shas-about-hero {
+        padding: 65px 20px;
+    }
+
+    .shas-about-hero p {
+        font-size: 16px;
+    }
+
+    .shas-about-story {
+        grid-template-columns: 1fr;
+        padding: 60px 20px;
+    }
+
+    .shas-about-story-content h2 {
+        font-size: 30px;
+    }
+
+    .shas-about-values {
+        padding: 60px 20px;
+    }
+
+    .shas-about-values-heading h2 {
+        font-size: 30px;
+    }
+
+    .shas-about-cta {
+        padding: 65px 20px;
+    }
+
+    .shas-about-cta h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 550px) {
+    .shas-about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shas-about-value-card {
+        padding: 28px 22px;
+    }
+
+    .shas-about-story-card {
+        padding: 35px 25px;
+    }
+
+    .shas-about-hero h1 {
+        font-size: 38px;
+    }
+}

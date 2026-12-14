@@ -1,0 +1,404 @@
+/* =====================================================
+   SHA'S PRODUCT CARD
+   Forest Green + White Theme
+===================================================== */
+
+
+/* =====================================================
+   MAIN PRODUCT CARD
+===================================================== */
+
+.product-card {
+    position: relative;
+
+    background: #ffffff;
+
+    border: 1px solid #d5e7d8;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+
+    border-color: #44765d;
+
+    box-shadow:
+        0 12px 30px rgba(20, 59, 42, 0.10);
+}
+
+
+/* =====================================================
+   PRODUCT IMAGE
+===================================================== */
+
+.product-card-image {
+    position: relative;
+
+    height: 260px;
+
+    background: #eaf4ec;
+    overflow: hidden;
+}
+
+.product-card-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-card-image img {
+    transform: scale(1.05);
+}
+
+
+/* =====================================================
+   IMAGE PLACEHOLDER
+===================================================== */
+
+.product-image-placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #64796b;
+}
+
+
+/* =====================================================
+   FEATURED BADGE
+===================================================== */
+
+.product-featured-badge {
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+
+    background: #164e38;
+    color: #ffffff;
+
+    padding: 8px 12px;
+
+    border-radius: 50px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   OFFER BADGE
+===================================================== */
+
+.product-offer-badge {
+    position: absolute;
+
+    bottom: 15px;
+    left: 15px;
+
+    background: #27864d;
+    color: #ffffff;
+
+    padding: 8px 12px;
+
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* =====================================================
+   OUT OF STOCK BADGE
+===================================================== */
+
+.product-out-stock-badge {
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    background: #143b2a;
+    color: #ffffff;
+
+    padding: 8px 12px;
+
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   PRODUCT DETAILS
+===================================================== */
+
+.product-card-details {
+    padding: 22px;
+}
+
+.product-card-details h3 {
+    color: #164e38;
+
+    font-size: 19px;
+    font-weight: 800;
+
+    line-height: 1.5;
+
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   PRODUCT DESCRIPTION
+===================================================== */
+
+.product-card-description {
+    color: #64796b;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+
+    min-height: 48px;
+}
+
+
+/* =====================================================
+   PRICE
+===================================================== */
+
+.product-card-price {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+.product-current-price {
+    color: #164e38;
+
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.product-original-price {
+    color: #87968c;
+
+    font-size: 15px;
+
+    text-decoration: line-through;
+}
+
+
+/* =====================================================
+   STOCK STATUS
+===================================================== */
+
+.product-available-status {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #27864d;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 15px;
+}
+
+.product-status-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #27864d;
+
+    border-radius: 50%;
+}
+
+
+/* =====================================================
+   ADD TO CART BUTTON
+===================================================== */
+
+.product-add-cart-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 14px 18px;
+
+    background: #164e38;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.2s ease;
+}
+
+.product-add-cart-button:hover:not(:disabled) {
+    background: #27864d;
+
+    transform: translateY(-2px);
+}
+
+.product-add-cart-button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.product-add-cart-button:disabled {
+    background: #a5b5aa;
+    color: #ffffff;
+
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   TOAST NOTIFICATION
+===================================================== */
+
+.product-toast {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+    right: 12px;
+
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 15px;
+
+    background: #164e38;
+    color: #ffffff;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 8px 20px rgba(20, 59, 42, 0.20);
+
+    animation: product-toast-appear 0.3s ease;
+}
+
+.product-toast p {
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+
+/* TOAST ICON */
+
+.product-toast-icon {
+    flex-shrink: 0;
+
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    color: #27864d;
+
+    border-radius: 50%;
+}
+
+
+/* TOAST ANIMATION */
+
+@keyframes product-toast-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .product-card-image {
+        height: 240px;
+    }
+
+    .product-card-details {
+        padding: 18px;
+    }
+
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .product-card,
+    .product-card-image img,
+    .product-add-cart-button {
+        transition: none;
+    }
+
+    .product-toast {
+        animation: none;
+    }
+
+}

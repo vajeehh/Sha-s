@@ -1,12 +1,13 @@
 /* =========================================
    SHA'S OWNER DASHBOARD
+   PREMIUM GREEN + WHITE THEME
 ========================================= */
 
 .owner-dashboard-layout {
     min-height: 100vh;
     display: flex;
-    background: #f8f6f2;
-    color: #35251d;
+    background: #EAF4EC;
+    color: #143B2A;
     font-family: Arial, sans-serif;
 }
 
@@ -17,8 +18,8 @@
 .owner-sidebar {
     width: 260px;
     min-height: 100vh;
-    background: #302119;
-    color: #fff;
+    background: #164E38;
+    color: #ffffff;
     display: flex;
     flex-direction: column;
     position: fixed;
@@ -37,26 +38,28 @@
     margin: 0;
     font-size: 32px;
     font-family: Georgia, serif;
-    color: #e7c69a;
+    color: #ffffff;
 }
 
 .owner-sidebar-brand span {
     font-size: 11px;
     letter-spacing: 3px;
-    color: #b7a397;
+    color: #B7D5C1;
 }
 
-/* Sidebar section */
+/* Sidebar Section */
 
 .owner-sidebar-label {
     display: block;
     font-size: 11px;
-    color: #9c887a;
+    color: #B7D5C1;
     letter-spacing: 2px;
     margin: 10px 10px 15px;
 }
 
-/* Navigation */
+/* =========================================
+   NAVIGATION
+========================================= */
 
 .owner-nav-item {
     width: 100%;
@@ -66,26 +69,31 @@
     padding: 14px;
     margin-bottom: 8px;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     background: transparent;
-    color: #d6c7bd;
+    color: #DCEBE1;
     cursor: pointer;
     font-size: 14px;
     text-align: left;
-    transition: 0.25s ease;
+    transition: all 0.25s ease;
 }
 
 .owner-nav-item:hover {
-    background: #49352b;
-    color: #fff;
+    background: #286247;
+    color: #ffffff;
+    transform: translateX(3px);
 }
 
 .owner-nav-item.active {
-    background: #b78b5e;
-    color: #fff;
+    background: #DDF3E4;
+    color: #164E38;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* Sidebar footer */
+/* =========================================
+   SIDEBAR FOOTER
+========================================= */
 
 .owner-sidebar-bottom {
     margin-top: auto;
@@ -98,17 +106,17 @@
     gap: 13px;
     padding: 14px;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     background: transparent;
-    color: #d6c7bd;
+    color: #DCEBE1;
     cursor: pointer;
     font-size: 14px;
-    transition: 0.25s ease;
+    transition: all 0.25s ease;
 }
 
 .owner-logout-button:hover {
-    background: #49352b;
-    color: #ffb4a7;
+    background: #286247;
+    color: #ffffff;
 }
 
 /* =========================================
@@ -119,17 +127,22 @@
     width: calc(100% - 260px);
     margin-left: 260px;
     min-height: 100vh;
+    background: #EAF4EC;
 }
+
+/* =========================================
+   TOP BAR
+========================================= */
 
 .owner-topbar {
     padding: 28px 35px;
-    border-bottom: 1px solid #e8e1d8;
-    background: #fff;
+    border-bottom: 1px solid #D5E7D8;
+    background: #ffffff;
 }
 
 .owner-topbar-subtitle {
     font-size: 12px;
-    color: #a07b59;
+    color: #27864D;
     letter-spacing: 1.5px;
     text-transform: uppercase;
 }
@@ -138,31 +151,52 @@
     font-size: 28px;
     margin: 8px 0 0;
     font-family: Georgia, serif;
-}
-
-.owner-content-area {
-    padding: 30px;
+    color: #143B2A;
 }
 
 /* =========================================
-   PLACEHOLDER MODULES
+   CONTENT AREA
 ========================================= */
 
-.owner-coming-soon {
-    background: white;
-    border: 1px solid #e9e1d8;
+.owner-content-area {
+    padding: 30px;
+    background: #EAF4EC;
+}
+
+/* =========================================
+   CONTENT CARDS
+========================================= */
+
+.owner-content-area>div {
+    color: #143B2A;
+}
+
+/* White cards */
+
+.owner-content-area .owner-coming-soon {
+    background: #ffffff;
+    border: 1px solid #D5E7D8;
     padding: 35px;
-    border-radius: 16px;
+    border-radius: 18px;
     text-align: center;
+    box-shadow: 0 5px 20px rgba(22, 78, 56, 0.05);
 }
 
 .owner-coming-soon h2 {
     font-family: Georgia, serif;
-    color: #6a4631;
+    color: #164E38;
 }
 
 .owner-coming-soon p {
-    color: #8a786a;
+    color: #64816D;
+}
+
+/* =========================================
+   BUTTON TRANSITIONS
+========================================= */
+
+.owner-content-area button {
+    transition: all 0.25s ease;
 }
 
 /* =========================================
@@ -198,7 +232,7 @@
         justify-content: space-between;
         align-items: center;
         padding: 16px 20px;
-        background: #302119;
+        background: #164E38;
         color: white;
         position: sticky;
         top: 0;
@@ -207,7 +241,7 @@
 
     .owner-mobile-header h2 {
         font-family: Georgia, serif;
-        color: #e7c69a;
+        color: #ffffff;
         margin: 0;
     }
 
@@ -220,10 +254,12 @@
 
     .owner-topbar {
         padding: 22px;
+        background: #ffffff;
     }
 
     .owner-content-area {
         padding: 18px;
+        background: #EAF4EC;
     }
 
     .owner-sidebar-overlay {
@@ -233,6 +269,10 @@
         z-index: 95;
     }
 }
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
 @media (max-width: 480px) {
 

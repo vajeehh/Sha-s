@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 import {
@@ -7,6 +6,7 @@ import {
     ShoppingBag,
     ChartNoAxesColumnIncreasing,
     MessageSquare,
+    FolderTree,
     LogOut,
     Menu,
     X,
@@ -15,6 +15,7 @@ import {
 import OwnerOverview from "./OwnerOverview";
 import OwnerProducts from "./OwnerProducts";
 import OwnerOrders from "./OwnerOrders";
+import OwnerCategories from "./OwnerCategories";
 
 import "../styles/owner-dashboard.css";
 
@@ -33,6 +34,11 @@ export default function OwnerDashboard() {
             id: "products",
             label: "Products",
             icon: Package,
+        },
+        {
+            id: "categories",
+            label: "Categories",
+            icon: FolderTree,
         },
         {
             id: "orders",
@@ -68,6 +74,9 @@ export default function OwnerDashboard() {
             case "products":
                 return <OwnerProducts />;
 
+            case "categories":
+                return <OwnerCategories />;
+
             case "orders":
                 return <OwnerOrders />;
 
@@ -100,8 +109,8 @@ export default function OwnerDashboard() {
         <div className="owner-dashboard-layout">
 
             {/* =========================
-          MOBILE HEADER
-      ========================= */}
+                MOBILE HEADER
+            ========================= */}
             <header className="owner-mobile-header">
                 <h2>Sha's</h2>
 
@@ -115,8 +124,8 @@ export default function OwnerDashboard() {
             </header>
 
             {/* =========================
-          SIDEBAR
-      ========================= */}
+                SIDEBAR
+            ========================= */}
             <aside
                 className={`owner-sidebar ${mobileOpen ? "owner-sidebar-open" : ""
                     }`}
@@ -171,8 +180,8 @@ export default function OwnerDashboard() {
             </aside>
 
             {/* =========================
-          MOBILE OVERLAY
-      ========================= */}
+                MOBILE OVERLAY
+            ========================= */}
             {mobileOpen && (
                 <div
                     className="owner-sidebar-overlay"
@@ -181,8 +190,8 @@ export default function OwnerDashboard() {
             )}
 
             {/* =========================
-          MAIN CONTENT
-      ========================= */}
+                MAIN CONTENT
+            ========================= */}
             <main className="owner-main-content">
 
                 {/* Top Bar */}

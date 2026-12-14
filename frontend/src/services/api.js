@@ -2,165 +2,210 @@
 import axios from "axios";
 
 // ======================================================
-// MAIN API INSTANCE
+// API BASE URL
 // ======================================================
 
+const API_BASE_URL =
+    "https://sha-s-production.up.railway.app/api/";
+
+// ======================================================
+// SEPARATE API INSTANCES
+// ======================================================
+
+// Owner API
 const api = axios.create({
-    baseURL: "https://sha-s-production.up.railway.app/api/",
+    baseURL: API_BASE_URL,
+});
+
+// Customer API
+export const customerApi = axios.create({
+    baseURL: API_BASE_URL,
 });
 
 // ======================================================
-// TOKEN REFRESH QUEUE
+// AUTHENTICATION INTERCEPTORS
 // ======================================================
 
-let isRefreshing = false;
-let failedQueue = [];
+const setupAuth = ({
+    instance,
+    accessKey,
+    refreshKey,
+    refreshUrl,
+    loginUrl,
+    redirectOnFailure = false,
+}) => {
+    let isRefreshing = false;
+    let failedQueue = [];
 
-const processQueue = (error, token = null) => {
-    failedQueue.forEach(({ resolve, reject }) => {
-        if (error) {
-            reject(error);
-        } else {
-            resolve(token);
-        }
-    });
+    const processQueue = (error, token = null) => {
+        failedQueue.forEach(({ resolve, reject }) => {
+            if (error) {
+                reject(error);
+            } else {
+                resolve(token);
+            }
+        });
 
-    failedQueue = [];
-};
+        failedQueue = [];
+    };
 
-// ======================================================
-// REQUEST INTERCEPTOR
-// Attach access token to API requests
-// ======================================================
+    // REQUEST INTERCEPTOR
+    instance.interceptors.request.use(
+        (config) => {
+            const token = localStorage.getItem(accessKey);
 
-api.interceptors.request.use(
-    (config) => {
-        const token = localStorage.getItem("owner_access");
-
-        if (token) {
             config.headers = config.headers || {};
-            config.headers.Authorization = `Bearer ${token}`;
-        }
 
-        return config;
-    },
-    (error) => Promise.reject(error)
-);
+            if (token) {
+                config.headers.Authorization = `Bearer ${token}`;
+            } else {
+                delete config.headers.Authorization;
+            }
 
-// ======================================================
-// RESPONSE INTERCEPTOR
-// Automatically refresh expired access tokens
-// ======================================================
+            return config;
+        },
+        (error) => Promise.reject(error)
+    );
 
-api.interceptors.response.use(
-    (response) => response,
+    // RESPONSE INTERCEPTOR
+    instance.interceptors.response.use(
+        (response) => response,
 
-    async (error) => {
-        const originalRequest = error.config;
+        async (error) => {
+            const originalRequest = error.config;
 
-        // Safely handle errors without request configuration
-        if (!originalRequest) {
-            return Promise.reject(error);
-        }
+            if (!originalRequest) {
+                return Promise.reject(error);
+            }
 
-        const isLoginRequest =
-            originalRequest.url?.includes("owner/login/");
+            const isLoginRequest =
+                originalRequest.url?.includes(loginUrl);
 
-        const isRefreshRequest =
-            originalRequest.url?.includes("owner/refresh/");
+            const isRefreshRequest =
+                originalRequest.url?.includes(refreshUrl);
 
-        // Do not refresh tokens for login or refresh requests
-        if (
-            error.response?.status !== 401 ||
-            originalRequest._retry ||
-            isLoginRequest ||
-            isRefreshRequest
-        ) {
-            return Promise.reject(error);
-        }
+            if (
+                error.response?.status !== 401 ||
+                originalRequest._retry ||
+                isLoginRequest ||
+                isRefreshRequest
+            ) {
+                return Promise.reject(error);
+            }
 
-        originalRequest._retry = true;
+            originalRequest._retry = true;
 
-        // If refresh is already in progress, queue this request
-        if (isRefreshing) {
-            return new Promise((resolve, reject) => {
-                failedQueue.push({ resolve, reject });
-            }).then((token) => {
+            // If another request is refreshing the token,
+            // wait for that request to finish.
+            if (isRefreshing) {
+                return new Promise((resolve, reject) => {
+                    failedQueue.push({ resolve, reject });
+                }).then((token) => {
+                    originalRequest.headers =
+                        originalRequest.headers || {};
+
+                    originalRequest.headers.Authorization =
+                        `Bearer ${token}`;
+
+                    return instance(originalRequest);
+                });
+            }
+
+            isRefreshing = true;
+
+            try {
+                const refreshToken =
+                    localStorage.getItem(refreshKey);
+
+                if (!refreshToken) {
+                    throw new Error("Refresh token not found");
+                }
+
+                const response = await axios.post(
+                    `${API_BASE_URL}${refreshUrl}`,
+                    {
+                        refresh: refreshToken,
+                    }
+                );
+
+                const newAccessToken = response.data.access;
+
+                if (!newAccessToken) {
+                    throw new Error("New access token not received");
+                }
+
+                localStorage.setItem(
+                    accessKey,
+                    newAccessToken
+                );
+
+                if (response.data.refresh) {
+                    localStorage.setItem(
+                        refreshKey,
+                        response.data.refresh
+                    );
+                }
+
+                processQueue(null, newAccessToken);
+
                 originalRequest.headers =
                     originalRequest.headers || {};
 
                 originalRequest.headers.Authorization =
-                    `Bearer ${token}`;
+                    `Bearer ${newAccessToken}`;
 
-                return api(originalRequest);
-            });
-        }
+                return instance(originalRequest);
 
-        isRefreshing = true;
+            } catch (refreshError) {
 
-        try {
-            const refreshToken = localStorage.getItem("owner_refresh");
+                processQueue(refreshError, null);
 
-            if (!refreshToken) {
-                throw new Error("Refresh token not found");
-            }
+                localStorage.removeItem(accessKey);
+                localStorage.removeItem(refreshKey);
 
-            // Request a new access token
-            const response = await axios.post(
-                "https://sha-s-production.up.railway.app/api/owner/refresh/",
-                {
-                    refresh: refreshToken,
+                delete instance.defaults.headers.common.Authorization;
+
+                if (redirectOnFailure) {
+                    window.location.href = "/";
                 }
-            );
 
-            const newAccessToken = response.data.access;
+                return Promise.reject(refreshError);
 
-            // Save new access token
-            localStorage.setItem("owner_access", newAccessToken);
-
-            // If refresh token rotation is enabled, save new refresh token
-            if (response.data.refresh) {
-                localStorage.setItem(
-                    "owner_refresh",
-                    response.data.refresh
-                );
+            } finally {
+                isRefreshing = false;
             }
-
-            // Update default authorization header
-            api.defaults.headers.common.Authorization =
-                `Bearer ${newAccessToken}`;
-
-            // Resolve waiting requests
-            processQueue(null, newAccessToken);
-
-            // Retry original request
-            originalRequest.headers =
-                originalRequest.headers || {};
-
-            originalRequest.headers.Authorization =
-                `Bearer ${newAccessToken}`;
-
-            return api(originalRequest);
-
-        } catch (refreshError) {
-            // Reject queued requests
-            processQueue(refreshError, null);
-
-            // Clear expired authentication
-            localStorage.removeItem("owner_access");
-            localStorage.removeItem("owner_refresh");
-
-            delete api.defaults.headers.common.Authorization;
-
-            // Redirect to homepage
-            window.location.href = "/";
-
-            return Promise.reject(refreshError);
-
-        } finally {
-            isRefreshing = false;
         }
-    }
-);
+    );
+};
+
+// ======================================================
+// OWNER AUTHENTICATION
+// ======================================================
+
+setupAuth({
+    instance: api,
+    accessKey: "owner_access",
+    refreshKey: "owner_refresh",
+    refreshUrl: "owner/refresh/",
+    loginUrl: "owner/login/",
+    redirectOnFailure: true,
+});
+
+// ======================================================
+// CUSTOMER AUTHENTICATION
+// ======================================================
+
+setupAuth({
+    instance: customerApi,
+    accessKey: "customer_access",
+    refreshKey: "customer_refresh",
+    refreshUrl: "customer/refresh/",
+    loginUrl: "customer/login/",
+    redirectOnFailure: false,
+});
+
+// ======================================================
+// EXPORT
+// ======================================================
 
 export default api;

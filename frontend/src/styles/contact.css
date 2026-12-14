@@ -1,0 +1,309 @@
+/* =========================================
+   CONTACT PAGE
+========================================= */
+
+.contact-page {
+    background: #ffffff;
+    color: #143b2a;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.contact-hero {
+    background: #eaf4ec;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.contact-eyebrow {
+    display: inline-block;
+    color: #27864d;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.contact-hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #164e38;
+    margin-bottom: 20px;
+}
+
+.contact-hero p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #64796b;
+}
+
+
+/* =========================================
+   CONTACT INFORMATION SECTION
+========================================= */
+
+.contact-info-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 24px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+
+/* =========================================
+   CONTACT CARD
+========================================= */
+
+.contact-card {
+    background: #ffffff;
+    border: 1px solid #d5e7d8;
+    border-radius: 24px;
+    padding: 40px 28px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    transition: transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(20, 59, 42, 0.10);
+    border-color: #27864d;
+}
+
+
+/* =========================================
+   CONTACT ICON
+========================================= */
+
+.contact-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+
+    background: #eaf4ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 24px;
+}
+
+.contact-icon span {
+    font-size: 32px;
+}
+
+
+/* =========================================
+   CARD TEXT
+========================================= */
+
+.contact-card h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #164e38;
+    margin-bottom: 15px;
+}
+
+.contact-card p {
+    color: #64796b;
+    line-height: 1.8;
+    font-size: 15px;
+
+    min-height: 85px;
+    margin-bottom: 18px;
+}
+
+.contact-detail {
+    color: #164e38;
+    font-weight: 700;
+    font-size: 16px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   CONTACT BUTTON
+========================================= */
+
+.contact-button {
+    display: inline-block;
+    margin-top: auto;
+
+    background: #164e38;
+    color: #ffffff;
+
+    padding: 13px 25px;
+    border-radius: 50px;
+
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.contact-button:hover {
+    background: #27864d;
+    transform: scale(1.04);
+}
+
+
+/* =========================================
+   WHATSAPP BUTTON
+========================================= */
+
+.contact-whatsapp {
+    background: #27864d;
+}
+
+.contact-whatsapp:hover {
+    background: #164e38;
+}
+
+
+/* =========================================
+   CONTACT CTA SECTION
+========================================= */
+
+.contact-cta-section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 24px 80px;
+}
+
+.contact-cta {
+    background: #eaf4ec;
+    border: 1px solid #d5e7d8;
+
+    border-radius: 30px;
+    padding: 65px 30px;
+
+    text-align: center;
+}
+
+.contact-cta h2 {
+    color: #164e38;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.contact-cta p {
+    max-width: 700px;
+    margin: 0 auto;
+
+    color: #64796b;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   CTA BUTTON
+========================================= */
+
+.contact-cta-button {
+    display: inline-block;
+    margin-top: 30px;
+
+    background: #164e38;
+    color: #ffffff;
+
+    padding: 15px 35px;
+    border-radius: 50px;
+
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.contact-cta-button:hover {
+    background: #27864d;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-card:last-child {
+        grid-column: span 2;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .contact-hero {
+        padding: 65px 20px;
+    }
+
+    .contact-hero h1 {
+        font-size: 36px;
+    }
+
+    .contact-hero p {
+        font-size: 15px;
+    }
+
+    .contact-info-section {
+        padding: 50px 18px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contact-card:last-child {
+        grid-column: auto;
+    }
+
+    .contact-card {
+        padding: 32px 24px;
+    }
+
+    .contact-card p {
+        min-height: auto;
+    }
+
+    .contact-cta-section {
+        padding: 0 18px 50px;
+    }
+
+    .contact-cta {
+        padding: 45px 24px;
+    }
+
+    .contact-cta h2 {
+        font-size: 28px;
+    }
+
+}

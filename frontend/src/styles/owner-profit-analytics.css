@@ -1,0 +1,725 @@
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  TrendingUp,
+  TrendingDown,
+  IndianRupee,
+  Package,
+  RefreshCw,
+  BarChart3,
+} from "lucide-react";
+
+import api from "../services/api";
+import "../styles/owner-profit-analytics.css";
+
+// --------------------------------------------------
+// Helper Functions
+// --------------------------------------------------
+
+const formatCurrency = (value) =>
+  new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(Number(value || 0));
+
+const getArray = (response) => {
+  if (Array.isArray(response)) return response;
+  if (Array.isArray(response?.results)) return response.results;
+  if (Array.isArray(response?.data)) return response.data;
+  if (Array.isArray(response?.data?.results)) return response.data.results;
+  return [];
+};
+
+const getOrderItems = (order) => {
+  const items =
+    order?.items ??
+    order?.order_items ??
+    order?.products ??
+    order?.details ??
+    [];
+
+  return Array.isArray(items) ? items : [];
+};
+
+const getProductId = (item) => {
+  const product = item?.product;
+
+  if (typeof product === "object" && product !== null) {
+    return product.id ?? product.pk ?? null;
+  }
+
+  return product ?? item?.product_id ?? item?.id ?? null;
+};
+
+const getProductName = (item) => {
+  if (typeof item?.product === "object" && item.product !== null) {
+    return (
+      item.product.name ??
+      item.product.title ??
+      item.product.product_name ??
+      "Unnamed Product"
+    );
+  }
+
+  return (
+    item?.product_name ??
+    item?.name ??
+    item?.title ??
+    "Unnamed Product"
+  );
+};
+
+const getQuantity = (item) => {
+  return Number(item?.quantity ?? item?.qty ?? 1);
+};
+
+const getSellingPrice = (item) => {
+  return Number(
+    item?.price ??
+      item?.unit_price ??
+      item?.selling_price ??
+      item?.product?.price ??
+      0
+  );
+};
+
+const getCostPrice = (item, products) => {
+  const directCost =
+    item?.cost_price ??
+    item?.purchase_price ??
+    item?.unit_cost ??
+    item?.product?.cost_price ??
+    item?.product?.purchase_price ??
+    item?.product?.unit_cost;
+
+  if (directCost !== undefined && directCost !== null && directCost !== "") {
+    return Number(directCost);
+  }
+
+  const productId = getProductId(item);
+
+  const matchedProduct = products.find(
+    (product) => String(product.id) === String(productId)
+  );
+
+  if (!matchedProduct) return null;
+
+  const productCost =
+    matchedProduct.cost_price ??
+    matchedProduct.purchase_price ??
+    matchedProduct.unit_cost;
+
+  if (
+    productCost === undefined ||
+    productCost === null ||
+    productCost === ""
+  ) {
+    return null;
+  }
+
+  return Number(productCost);
+};
+
+const getOrderDate = (order) => {
+  return (
+    order?.created_at ??
+    order?.order_date ??
+    order?.date ??
+    order?.created ??
+    null
+  );
+};
+
+const isCancelled = (order) => {
+  const status = String(order?.status ?? "").toLowerCase();
+
+  return (
+    status === "cancelled" ||
+    status === "canceled" ||
+    status === "cancel"
+  );
+};
+
+// --------------------------------------------------
+// Main Component
+// --------------------------------------------------
+
+export default function OwnerProfitAnalytics() {
+  const [orders, setOrders] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // --------------------------------------------------
+  // API Fetch
+  // --------------------------------------------------
+
+  const fetchAnalyticsData = async () => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const [ordersResponse, productsResponse] = await Promise.all([
+        api.get("owner/orders/"),
+        api.get("products/"),
+      ]);
+
+      setOrders(getArray(ordersResponse.data));
+      setProducts(getArray(productsResponse.data));
+    } catch (err) {
+      console.error("Profit Analytics API Error:", err);
+
+      setError(
+        err?.response?.data?.detail ||
+          err?.response?.data?.message ||
+          "Unable to load profit analytics data."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAnalyticsData();
+  }, []);
+
+  // --------------------------------------------------
+  // Analytics Calculations
+  // --------------------------------------------------
+
+  const analytics = useMemo(() => {
+    const validOrders = orders.filter((order) => !isCancelled(order));
+
+    let revenue = 0;
+    let totalCost = 0;
+    let quantitySold = 0;
+    let knownCostQuantity = 0;
+    let unknownCostQuantity = 0;
+
+    const productMap = {};
+    const monthlyMap = {};
+
+    validOrders.forEach((order) => {
+      const items = getOrderItems(order);
+      const orderDate = getOrderDate(order);
+
+      let monthKey = "Unknown";
+
+      if (orderDate) {
+        const date = new Date(orderDate);
+
+        if (!Number.isNaN(date.getTime())) {
+          monthKey = `${date.getFullYear()}-${String(
+            date.getMonth() + 1
+          ).padStart(2, "0")}`;
+        }
+      }
+
+      if (!monthlyMap[monthKey]) {
+        monthlyMap[monthKey] = {
+          revenue: 0,
+          cost: 0,
+          profit: 0,
+          costComplete: true,
+        };
+      }
+
+      items.forEach((item) => {
+        const quantity = getQuantity(item);
+        const sellingPrice = getSellingPrice(item);
+        const itemRevenue = sellingPrice * quantity;
+        const itemCostPrice = getCostPrice(item, products);
+
+        revenue += itemRevenue;
+        quantitySold += quantity;
+
+        monthlyMap[monthKey].revenue += itemRevenue;
+
+        const productId = getProductId(item);
+        const productKey =
+          productId !== null
+            ? String(productId)
+            : getProductName(item);
+
+        if (!productMap[productKey]) {
+          productMap[productKey] = {
+            id: productKey,
+            name: getProductName(item),
+            quantity: 0,
+            revenue: 0,
+            cost: 0,
+            profit: 0,
+            costComplete: true,
+          };
+        }
+
+        const productRecord = productMap[productKey];
+
+        productRecord.quantity += quantity;
+        productRecord.revenue += itemRevenue;
+
+        if (
+          itemCostPrice !== null &&
+          Number.isFinite(itemCostPrice)
+        ) {
+          const itemTotalCost = itemCostPrice * quantity;
+
+          totalCost += itemTotalCost;
+          productRecord.cost += itemTotalCost;
+          monthlyMap[monthKey].cost += itemTotalCost;
+
+          knownCostQuantity += quantity;
+        } else {
+          productRecord.costComplete = false;
+          monthlyMap[monthKey].costComplete = false;
+
+          unknownCostQuantity += quantity;
+        }
+      });
+    });
+
+    Object.values(productMap).forEach((product) => {
+      if (product.costComplete) {
+        product.profit = product.revenue - product.cost;
+      } else {
+        product.profit = null;
+      }
+    });
+
+    Object.values(monthlyMap).forEach((month) => {
+      if (month.costComplete) {
+        month.profit = month.revenue - month.cost;
+      } else {
+        month.profit = null;
+      }
+    });
+
+    const completeCostRevenue = Object.values(productMap)
+      .filter((product) => product.costComplete)
+      .reduce((sum, product) => sum + product.revenue, 0);
+
+    const completeCostTotal = Object.values(productMap)
+      .filter((product) => product.costComplete)
+      .reduce((sum, product) => sum + product.cost, 0);
+
+    const knownProfit =
+      completeCostRevenue - completeCostTotal;
+
+    const knownProfitMargin =
+      completeCostRevenue > 0
+        ? (knownProfit / completeCostRevenue) * 100
+        : 0;
+
+    const productAnalytics = Object.values(productMap).sort(
+      (a, b) => b.revenue - a.revenue
+    );
+
+    const monthlyAnalytics = Object.entries(monthlyMap)
+      .filter(([key]) => key !== "Unknown")
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-6)
+      .map(([key, value]) => ({
+        month: key,
+        ...value,
+      }));
+
+    return {
+      revenue,
+      totalCost,
+      quantitySold,
+      knownCostQuantity,
+      unknownCostQuantity,
+      knownProfit,
+      knownProfitMargin,
+      productAnalytics,
+      monthlyAnalytics,
+    };
+  }, [orders, products]);
+
+  // --------------------------------------------------
+  // Chart Shared Scale
+  // --------------------------------------------------
+
+  const chartMax = useMemo(() => {
+    const values = analytics.monthlyAnalytics.flatMap((month) => [
+      month.revenue,
+      month.cost,
+      month.profit ?? 0,
+    ]);
+
+    return Math.max(...values, 1);
+  }, [analytics.monthlyAnalytics]);
+
+  // --------------------------------------------------
+  // Loading State
+  // --------------------------------------------------
+
+  if (loading) {
+    return (
+      <div className="profit-loading">
+        <RefreshCw className="profit-spin" size={28} />
+        <p>Loading Profit Analytics...</p>
+      </div>
+    );
+  }
+
+  // --------------------------------------------------
+  // Error State
+  // --------------------------------------------------
+
+  if (error) {
+    return (
+      <div className="profit-error">
+        <h3>Unable to Load Analytics</h3>
+        <p>{error}</p>
+
+        <button
+          className="profit-refresh-btn"
+          onClick={fetchAnalyticsData}
+        >
+          <RefreshCw size={16} />
+          Retry
+        </button>
+      </div>
+    );
+  }
+
+  // --------------------------------------------------
+  // Dashboard
+  // --------------------------------------------------
+
+  return (
+    <div className="profit-analytics-container">
+      {/* Header */}
+
+      <div className="profit-header">
+        <div>
+          <h2>Profit Analytics</h2>
+          <p>Sales performance and product profitability</p>
+        </div>
+
+        <button
+          className="profit-refresh-btn"
+          onClick={fetchAnalyticsData}
+        >
+          <RefreshCw size={16} />
+          Refresh
+        </button>
+      </div>
+
+      {/* Warning */}
+
+      {analytics.unknownCostQuantity > 0 && (
+        <div className="profit-warning">
+          <strong>Cost data incomplete</strong>
+
+          <p>
+            Some sold items do not have cost information.
+            Profit calculations are shown only for products
+            with complete cost data.
+          </p>
+        </div>
+      )}
+
+      {/* Summary Cards */}
+
+      <div className="profit-summary-grid">
+        <div className="profit-card">
+          <div className="profit-card-icon revenue-icon">
+            <IndianRupee size={22} />
+          </div>
+
+          <div>
+            <p>Total Revenue</p>
+            <h3>{formatCurrency(analytics.revenue)}</h3>
+          </div>
+        </div>
+
+        <div className="profit-card">
+          <div className="profit-card-icon cost-icon">
+            <Package size={22} />
+          </div>
+
+          <div>
+            <p>Known Product Cost</p>
+            <h3>{formatCurrency(analytics.totalCost)}</h3>
+          </div>
+        </div>
+
+        <div className="profit-card">
+          <div className="profit-card-icon profit-icon">
+            <TrendingUp size={22} />
+          </div>
+
+          <div>
+            <p>Profit (Known Cost)</p>
+            <h3>{formatCurrency(analytics.knownProfit)}</h3>
+          </div>
+        </div>
+
+        <div className="profit-card">
+          <div className="profit-card-icon margin-icon">
+            <BarChart3 size={22} />
+          </div>
+
+          <div>
+            <p>Profit Margin</p>
+            <h3>
+              {analytics.knownProfitMargin.toFixed(2)}%
+            </h3>
+          </div>
+        </div>
+
+        <div className="profit-card">
+          <div className="profit-card-icon quantity-icon">
+            <Package size={22} />
+          </div>
+
+          <div>
+            <p>Quantity Sold</p>
+            <h3>{analytics.quantitySold}</h3>
+          </div>
+        </div>
+      </div>
+
+      {/* Monthly Analytics */}
+
+      <div className="profit-section">
+        <div className="profit-section-header">
+          <div>
+            <h3>Monthly Performance</h3>
+            <p>Last 6 available months</p>
+          </div>
+        </div>
+
+        {analytics.monthlyAnalytics.length === 0 ? (
+          <div className="profit-empty">
+            No monthly data available.
+          </div>
+        ) : (
+          <div className="profit-month-chart">
+            {analytics.monthlyAnalytics.map((month) => (
+              <div
+                className="profit-month-row"
+                key={month.month}
+              >
+                <div className="profit-month-label">
+                  {month.month}
+                </div>
+
+                <div className="profit-bars">
+                  <div className="profit-bar-line">
+                    <span className="profit-bar-title">
+                      Revenue
+                    </span>
+
+                    <div className="profit-bar-track">
+                      <div
+                        className="profit-bar revenue-bar"
+                        style={{
+                          width: `${Math.min(
+                            (month.revenue / chartMax) * 100,
+                            100
+                          )}%`,
+                        }}
+                      />
+                    </div>
+
+                    <span className="profit-bar-value">
+                      {formatCurrency(month.revenue)}
+                    </span>
+                  </div>
+
+                  <div className="profit-bar-line">
+                    <span className="profit-bar-title">
+                      Cost
+                    </span>
+
+                    <div className="profit-bar-track">
+                      <div
+                        className="profit-bar cost-bar"
+                        style={{
+                          width: `${Math.min(
+                            (month.cost / chartMax) * 100,
+                            100
+                          )}%`,
+                        }}
+                      />
+                    </div>
+
+                    <span className="profit-bar-value">
+                      {formatCurrency(month.cost)}
+                    </span>
+                  </div>
+
+                  <div className="profit-bar-line">
+                    <span className="profit-bar-title">
+                      Profit
+                    </span>
+
+                    <div className="profit-bar-track">
+                      <div
+                        className={`profit-bar ${
+                          month.profit === null
+                            ? "unknown-bar"
+                            : "profit-bar-color"
+                        }`}
+
+                        style={{
+                          width:
+                            month.profit !== null
+                              ? `${Math.min(
+                                  (Math.max(
+                                    month.profit,
+                                    0
+                                  ) / chartMax) *
+                                    100,
+                                  100
+                                )}%`
+                              : "0%",
+                        }}
+                      />
+                    </div>
+
+                    <span className="profit-bar-value">
+                      {month.profit === null
+                        ? "Incomplete"
+                        : formatCurrency(month.profit)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Product Profitability */}
+
+      <div className="profit-section">
+        <div className="profit-section-header">
+          <div>
+            <h3>Product Profitability</h3>
+            <p>Product-wise sales and cost analysis</p>
+          </div>
+        </div>
+
+        {analytics.productAnalytics.length === 0 ? (
+          <div className="profit-empty">
+            No product sales data available.
+          </div>
+        ) : (
+          <div className="profit-table-wrapper">
+            <table className="profit-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Quantity</th>
+                  <th>Revenue</th>
+                  <th>Cost</th>
+                  <th>Profit</th>
+                  <th>Margin</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {analytics.productAnalytics.map(
+                  (product) => {
+                    const margin =
+                      product.costComplete &&
+                      product.revenue > 0
+                        ? (product.profit /
+                            product.revenue) *
+                          100
+                        : null;
+
+                    return (
+                      <tr key={product.id}>
+                        <td>
+                          <strong>{product.name}</strong>
+                        </td>
+
+                        <td>{product.quantity}</td>
+
+                        <td>
+                          {formatCurrency(product.revenue)}
+                        </td>
+
+                        <td>
+                          {product.costComplete
+                            ? formatCurrency(product.cost)
+                            : "Incomplete"}
+                        </td>
+
+                        <td>
+                          {product.costComplete ? (
+                            <span
+                              className={
+                                product.profit >= 0
+                                  ? "profit-positive"
+                                  : "profit-negative"
+                              }
+                            >
+                              {product.profit >= 0 ? (
+                                <TrendingUp size={14} />
+                              ) : (
+                                <TrendingDown size={14} />
+                              )}
+
+                              {formatCurrency(
+                                product.profit
+                              )}
+                            </span>
+                          ) : (
+                            <span className="profit-unknown">
+                              Incomplete
+                            </span>
+                          )}
+                        </td>
+
+                        <td>
+                          {margin !== null
+                            ? `${margin.toFixed(2)}%`
+                            : "N/A"}
+                        </td>
+                      </tr>
+                    );
+                  }
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {/* Cost Data Summary */}
+
+      <div className="profit-section profit-cost-summary">
+        <h3>Cost Data Summary</h3>
+
+        <div className="profit-cost-summary-grid">
+          <div>
+            <span>Quantity with cost data</span>
+            <strong>
+              {analytics.knownCostQuantity}
+            </strong>
+          </div>
+
+          <div>
+            <span>Quantity missing cost data</span>
+            <strong>
+              {analytics.unknownCostQuantity}
+            </strong>
+          </div>
+
+          <div>
+            <span>Products analyzed</span>
+            <strong>
+              {analytics.productAnalytics.length}
+            </strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

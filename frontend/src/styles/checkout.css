@@ -1,0 +1,853 @@
+/* =========================================================
+   SHA'S CHECKOUT PAGE
+   Forest Green + White Theme
+========================================================= */
+
+.shas-checkout-page {
+    min-height: 100vh;
+    background: #EAF4EC;
+    padding: 45px 20px 70px;
+    color: #143B2A;
+}
+
+.shas-checkout-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.shas-checkout-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: #164E38;
+    font-weight: 600;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.shas-checkout-back:hover {
+    color: #27864D;
+    transform: translateX(-3px);
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.shas-checkout-header {
+    margin-bottom: 35px;
+}
+
+.shas-checkout-eyebrow {
+    display: inline-block;
+    background: #D5E7D8;
+    color: #164E38;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 30px;
+    margin-bottom: 12px;
+}
+
+.shas-checkout-header h1 {
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    color: #143B2A;
+    margin-bottom: 10px;
+}
+
+.shas-checkout-header p {
+    color: #64796B;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   CHECKOUT LAYOUT
+========================================================= */
+
+.shas-checkout-layout {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.shas-checkout-form-column {
+    min-width: 0;
+}
+
+.shas-checkout-summary-column {
+    min-width: 0;
+}
+
+/* =========================================================
+   CHECKOUT CARDS
+========================================================= */
+
+.shas-checkout-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E7D8;
+    border-radius: 22px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(20, 59, 42, 0.04);
+}
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.shas-checkout-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.shas-checkout-heading-icon {
+    width: 48px;
+    height: 48px;
+    background: #EAF4EC;
+    color: #164E38;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.shas-checkout-section-heading h2 {
+    color: #143B2A;
+    font-size: 21px;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.shas-checkout-section-heading p {
+    color: #64796B;
+    font-size: 14px;
+}
+
+/* =========================================================
+   FORM FIELDS
+========================================================= */
+
+.shas-checkout-field {
+    margin-bottom: 23px;
+}
+
+.shas-checkout-field:last-child {
+    margin-bottom: 0;
+}
+
+.shas-checkout-field label {
+    display: block;
+    color: #143B2A;
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 9px;
+}
+
+.shas-checkout-field label span {
+    color: #27864D;
+    margin-left: 4px;
+}
+
+.shas-checkout-field .shas-optional {
+    color: #64796B;
+    font-weight: 400;
+    font-size: 12px;
+    margin-left: 8px;
+}
+
+.shas-checkout-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #D5E7D8;
+    border-radius: 13px;
+    padding: 0 15px;
+    background: #FFFFFF;
+    transition: 0.25s;
+}
+
+.shas-checkout-input-wrapper>svg {
+    color: #64796B;
+    flex-shrink: 0;
+}
+
+.shas-checkout-input-wrapper:focus-within {
+    border-color: #27864D;
+    box-shadow: 0 0 0 3px rgba(39, 134, 77, 0.12);
+}
+
+.shas-checkout-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #143B2A;
+    font-size: 15px;
+}
+
+.shas-checkout-input-wrapper input::placeholder {
+    color: #9AA99F;
+}
+
+.shas-checkout-input-wrapper input:focus {
+    outline: none;
+}
+
+/* =========================================================
+   PAYMENT OPTIONS
+========================================================= */
+
+.shas-payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.shas-payment-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #D5E7D8;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: #FFFFFF;
+}
+
+.shas-payment-option:hover {
+    border-color: #27864D;
+    background: #F8FCF8;
+}
+
+.shas-payment-selected {
+    border: 2px solid #164E38;
+    background: #EAF4EC;
+}
+
+.shas-payment-option input[type="radio"] {
+    accent-color: #164E38;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.shas-payment-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gpay-icon {
+    background: #EAF4EC;
+    color: #164E38;
+}
+
+.cash-icon {
+    background: #F1F5E9;
+    color: #27864D;
+}
+
+.shas-payment-content {
+    flex: 1;
+}
+
+.shas-payment-content h3 {
+    color: #143B2A;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.shas-payment-content p {
+    color: #64796B;
+    font-size: 13px;
+}
+
+.shas-payment-radio {
+    color: #164E38;
+}
+
+/* =========================================================
+   ERROR MESSAGE
+========================================================= */
+
+.shas-checkout-error {
+    background: #FFF1F0;
+    border: 1px solid #F2C6C3;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 20px;
+    color: #A8332A;
+}
+
+.shas-checkout-error strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.shas-checkout-error p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+
+.shas-checkout-submit {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #164E38;
+    color: #FFFFFF;
+    padding: 18px;
+    border: none;
+    border-radius: 15px;
+    margin-top: 25px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.shas-checkout-submit:hover {
+    background: #143B2A;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(20, 59, 42, 0.15);
+}
+
+.shas-checkout-submit:disabled {
+    background: #82978A;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.shas-checkout-submit-loading {
+    opacity: 0.85;
+}
+
+/* Loading spinner */
+
+.shas-checkout-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #FFFFFF;
+    border-radius: 50%;
+    animation: shas-checkout-spin 0.8s linear infinite;
+}
+
+@keyframes shas-checkout-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   SECURITY NOTE
+========================================================= */
+
+.shas-checkout-security-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 16px;
+    color: #64796B;
+    font-size: 13px;
+    text-align: center;
+}
+
+.shas-checkout-security-note svg {
+    color: #27864D;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   ORDER SUMMARY
+========================================================= */
+
+.shas-checkout-summary-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E7D8;
+    border-radius: 22px;
+    padding: 28px;
+    position: sticky;
+    top: 25px;
+    box-shadow: 0 8px 25px rgba(20, 59, 42, 0.05);
+}
+
+.shas-summary-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.shas-summary-header h2 {
+    font-size: 21px;
+    font-weight: 750;
+    color: #143B2A;
+    margin-bottom: 5px;
+}
+
+.shas-summary-header p {
+    color: #64796B;
+    font-size: 14px;
+}
+
+.shas-summary-bag-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: #EAF4EC;
+    color: #164E38;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================================
+   SUMMARY ITEMS
+========================================================= */
+
+.shas-checkout-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.shas-checkout-summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #E8F0E9;
+}
+
+.shas-checkout-summary-item:first-child {
+    padding-top: 0;
+}
+
+.shas-checkout-summary-item>strong {
+    color: #164E38;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.shas-summary-item-info {
+    min-width: 0;
+}
+
+.shas-summary-item-info h3 {
+    color: #143B2A;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.5;
+    margin-bottom: 6px;
+    word-break: break-word;
+}
+
+.shas-summary-item-info span {
+    color: #64796B;
+    font-size: 13px;
+}
+
+/* =========================================================
+   SUMMARY TOTALS
+========================================================= */
+
+.shas-checkout-totals {
+    border-top: 1px solid #D5E7D8;
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.shas-checkout-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    color: #64796B;
+    font-size: 15px;
+}
+
+.shas-checkout-grand-total {
+    border-top: 1px solid #D5E7D8;
+    padding-top: 20px;
+    margin-top: 20px;
+    margin-bottom: 0;
+    color: #143B2A;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.shas-checkout-grand-total strong {
+    font-size: 24px;
+    color: #164E38;
+}
+
+/* =========================================================
+   SUMMARY SECURITY
+========================================================= */
+
+.shas-checkout-summary-security {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    background: #EAF4EC;
+    border-radius: 15px;
+    padding: 17px;
+    margin-top: 25px;
+}
+
+.shas-checkout-summary-security svg {
+    color: #164E38;
+    flex-shrink: 0;
+}
+
+.shas-checkout-summary-security strong {
+    display: block;
+    color: #164E38;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.shas-checkout-summary-security p {
+    color: #64796B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   SUMMARY NOTE
+========================================================= */
+
+.shas-checkout-summary-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    color: #64796B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.shas-checkout-summary-note svg {
+    color: #27864D;
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   EMPTY CART PAGE
+========================================================= */
+
+.shas-checkout-empty-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shas-checkout-empty-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E7D8;
+    border-radius: 25px;
+    padding: 45px 35px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(20, 59, 42, 0.05);
+}
+
+.shas-empty-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #EAF4EC;
+    color: #164E38;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+}
+
+.shas-checkout-empty-card h2 {
+    color: #143B2A;
+    font-size: 25px;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.shas-checkout-empty-card p {
+    color: #64796B;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* =========================================================
+   SUCCESS PAGE
+========================================================= */
+
+.shas-checkout-success-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shas-success-card {
+    max-width: 580px;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #D5E7D8;
+    border-radius: 28px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(20, 59, 42, 0.08);
+}
+
+.shas-success-icon {
+    width: 100px;
+    height: 100px;
+    background: #EAF4EC;
+    color: #27864D;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+}
+
+.shas-success-label {
+    display: inline-block;
+    background: #EAF4EC;
+    color: #164E38;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.shas-success-card h1 {
+    color: #143B2A;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.shas-success-message {
+    color: #64796B;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.shas-success-details {
+    background: #F6FAF6;
+    border: 1px solid #D5E7D8;
+    border-radius: 18px;
+    padding: 22px;
+    text-align: left;
+}
+
+.shas-success-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #E1EDE3;
+}
+
+.shas-success-detail:last-of-type {
+    border-bottom: none;
+}
+
+.shas-success-detail span {
+    color: #64796B;
+    font-size: 14px;
+}
+
+.shas-success-detail strong {
+    color: #143B2A;
+    font-size: 14px;
+    text-align: right;
+    word-break: break-word;
+}
+
+.shas-success-detail .shas-payment-status {
+    color: #27864D;
+}
+
+.shas-success-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #D5E7D8;
+    padding-top: 20px;
+    margin-top: 10px;
+}
+
+.shas-success-total span {
+    color: #143B2A;
+    font-weight: 700;
+}
+
+.shas-success-total strong {
+    color: #164E38;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.shas-success-note {
+    color: #64796B;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 22px 0;
+}
+
+/* =========================================================
+   PRIMARY BUTTON
+========================================================= */
+
+.shas-checkout-primary-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: #164E38;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 15px;
+    padding: 17px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.shas-checkout-primary-btn:hover {
+    background: #143B2A;
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 950px) {
+    .shas-checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .shas-checkout-summary-card {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .shas-checkout-page {
+        padding: 25px 15px 45px;
+    }
+
+    .shas-checkout-header h1 {
+        font-size: 30px;
+    }
+
+    .shas-checkout-header p {
+        font-size: 14px;
+    }
+
+    .shas-checkout-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .shas-checkout-section-heading h2 {
+        font-size: 18px;
+    }
+
+    .shas-checkout-section-heading {
+        gap: 12px;
+    }
+
+    .shas-payment-option {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .shas-payment-content h3 {
+        font-size: 14px;
+    }
+
+    .shas-payment-content p {
+        font-size: 12px;
+    }
+
+    .shas-payment-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .shas-checkout-summary-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .shas-success-card {
+        padding: 25px 18px;
+        border-radius: 20px;
+    }
+
+    .shas-success-card h1 {
+        font-size: 26px;
+    }
+
+    .shas-success-details {
+        padding: 16px;
+    }
+
+    .shas-success-detail {
+        gap: 10px;
+    }
+
+    .shas-success-detail span,
+    .shas-success-detail strong {
+        font-size: 13px;
+    }
+
+    .shas-success-total strong {
+        font-size: 21px;
+    }
+}

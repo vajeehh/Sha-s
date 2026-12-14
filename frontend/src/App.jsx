@@ -7,7 +7,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Shop from "./pages/Shop";
 import Contact from "./pages/Contact";
-import Feedback from "./pages/Feedback";
+import ProductDetails from "./pages/ProductDetails";
 
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
@@ -16,6 +16,10 @@ import OwnerDashboard from "./admin/OwnerDashboard";
 import ProtectedRoute from "./admin/ProtectedRoute";
 
 import { CartProvider } from "./context/CartContext";
+import CustomerLogin from "./pages/CustomerLogin";
+import CustomerRegister from "./pages/CustomerRegister";
+import MyOrders from "./pages/MyOrders";
+
 
 function App() {
   return (
@@ -32,22 +36,31 @@ function App() {
 
             {/* Shop */}
             <Route path="/shop" element={<Shop />} />
-
+            {/* Product Details */}
+            <Route
+              path="/product/:id"
+              element={<ProductDetails />}
+            />
             {/* About */}
             <Route path="/about" element={<About />} />
 
             {/* Contact */}
             <Route path="/contact" element={<Contact />} />
 
-            {/* Feedback */}
-            <Route path="/feedback" element={<Feedback />} />
+
+
 
             {/* Cart */}
             <Route path="/cart" element={<Cart />} />
 
             {/* Checkout */}
             <Route path="/checkout" element={<Checkout />} />
+            <Route path="/login" element={<CustomerLogin />} />
+            <Route path="/register" element={<CustomerRegister />} />
+            <Route path="/my-orders" element={<MyOrders />} />
 
+
+            
           </Route>
 
           {/* Owner Dashboard - Separate Layout */}

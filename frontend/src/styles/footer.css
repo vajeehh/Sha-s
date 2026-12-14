@@ -1,0 +1,457 @@
+/* =========================================================
+   SHA'S FOOTER
+   Forest Green + White Premium Theme
+========================================================= */
+
+/* =========================================================
+   1. FOOTER MAIN CONTAINER
+========================================================= */
+
+.shas-footer {
+    --forest: #164E38;
+    --dark-green: #143B2A;
+    --action-green: #27864D;
+    --soft-green: #D5E7D8;
+    --white: #FFFFFF;
+    --border-green: #44765D;
+
+    width: 100%;
+    background: var(--forest);
+    color: var(--white);
+}
+
+/* =========================================================
+   2. MAIN FOOTER
+========================================================= */
+
+.footer-main {
+    background: var(--forest);
+    padding: 75px 6% 65px;
+}
+
+/* =========================================================
+   3. FOOTER GRID
+========================================================= */
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+
+    gap: 50px;
+}
+
+/* =========================================================
+   4. BRAND
+========================================================= */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Logo */
+
+.footer-logo {
+    display: inline-block;
+
+    color: var(--white);
+    text-decoration: none;
+
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+
+    transition: color 0.3s ease;
+}
+
+.footer-logo:hover {
+    color: var(--soft-green);
+}
+
+/* Brand Description */
+
+.footer-description {
+    color: #D5E7D8;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    max-width: 350px;
+
+    margin-bottom: 25px;
+}
+
+/* =========================================================
+   5. SOCIAL ICONS
+========================================================= */
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Social Link */
+
+.footer-socials a {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #44765D;
+    border-radius: 50%;
+
+    color: var(--white);
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+/* Social Hover */
+
+.footer-socials a:hover {
+    background: var(--white);
+    color: var(--forest);
+
+    border-color: var(--white);
+
+    transform: translateY(-4px);
+}
+
+/* =========================================================
+   6. FOOTER COLUMNS
+========================================================= */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Column Headings */
+
+.footer-column h3 {
+    color: var(--white);
+
+    font-size: 17px;
+    font-weight: 700;
+
+    margin-bottom: 25px;
+
+    position: relative;
+}
+
+/* Heading Accent */
+
+.footer-column h3::after {
+    content: "";
+
+    display: block;
+
+    width: 35px;
+    height: 3px;
+
+    background: #B8DCC5;
+
+    margin-top: 12px;
+
+    border-radius: 10px;
+}
+
+/* =========================================================
+   7. FOOTER LINKS
+========================================================= */
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Links */
+
+.footer-column ul li a {
+    color: #D5E7D8;
+
+    font-size: 14px;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+/* Link Hover */
+
+.footer-column ul li a:hover {
+    color: var(--white);
+
+    padding-left: 6px;
+}
+
+/* =========================================================
+   8. CONTACT SECTION
+========================================================= */
+
+.footer-contact p {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    color: #D5E7D8;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+}
+
+/* Contact Icons */
+
+.footer-contact p svg {
+    flex-shrink: 0;
+
+    color: #B8DCC5;
+    margin-top: 3px;
+}
+
+/* =========================================================
+   9. WHATSAPP BUTTON
+========================================================= */
+
+.footer-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: fit-content;
+
+    padding: 13px 20px;
+
+    border: 1px solid #B8DCC5;
+    border-radius: 50px;
+
+    color: var(--white);
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+/* WhatsApp Hover */
+
+.footer-whatsapp:hover {
+    background: var(--white);
+    color: var(--forest);
+
+    border-color: var(--white);
+
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   10. COPYRIGHT SECTION
+========================================================= */
+
+.footer-bottom {
+    background: var(--dark-green);
+
+    border-top: 1px solid #44765D;
+}
+
+/* Bottom Container */
+
+.footer-bottom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+
+    padding: 22px 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+/* Copyright */
+
+.footer-bottom-container p {
+    color: #D5E7D8;
+
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Made with */
+
+.footer-made {
+    text-align: center;
+}
+
+/* =========================================================
+   11. BACK TO TOP BUTTON
+========================================================= */
+
+.footer-top-button {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #44765D;
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--white);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* Hover */
+
+.footer-top-button:hover {
+    background: var(--white);
+    color: var(--forest);
+
+    transform: translateY(-4px);
+}
+
+/* =========================================================
+   12. RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 45px;
+    }
+
+    .footer-main {
+        padding: 65px 6%;
+    }
+}
+
+/* =========================================================
+   13. RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .footer-main {
+        padding: 55px 25px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 40px 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-description {
+        max-width: 100%;
+    }
+
+    .footer-column h3 {
+        font-size: 16px;
+    }
+
+    .footer-column ul li a {
+        font-size: 13px;
+    }
+
+    .footer-contact p {
+        font-size: 13px;
+    }
+
+    .footer-whatsapp {
+        padding: 11px 15px;
+        font-size: 13px;
+    }
+
+    .footer-bottom-container {
+        padding: 20px 25px;
+
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================================
+   14. RESPONSIVE - SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .footer-container {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-main {
+        padding: 45px 22px;
+    }
+
+    .footer-logo {
+        font-size: 30px;
+    }
+
+    .footer-description {
+        font-size: 14px;
+    }
+
+    .footer-bottom-container {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .footer-made {
+        text-align: left;
+    }
+
+    .footer-top-button {
+        align-self: flex-end;
+    }
+}
+
+/* =========================================================
+   15. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .shas-footer *,
+    .shas-footer *::before,
+    .shas-footer *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

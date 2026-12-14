@@ -1,8 +1,12 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 
 import api from "../services/api";
 import { useCart } from "../context/CartContext";
+import "../styles/shop.css";
+
+const IMAGE_BASE_URL = "https://sha-s-production.up.railway.app";
 
 export default function Shop() {
 
@@ -24,6 +28,7 @@ export default function Shop() {
     const loadShop = async () => {
         try {
             setLoading(true);
+            setError("");
 
             const [productResponse, categoryResponse] =
                 await Promise.all([
@@ -44,21 +49,22 @@ export default function Shop() {
             );
 
         } catch (err) {
+            console.error("Shop loading error:", err);
             setError("Unable to load products. Please try again.");
         } finally {
             setLoading(false);
         }
     };
 
-    // Filter products
+    // Search and category filtering
     const filteredProducts = useMemo(() => {
 
         return products.filter((product) => {
 
             const matchesSearch =
-                product.name.toLowerCase().includes(
-                    search.toLowerCase()
-                );
+                (product.name || "")
+                    .toLowerCase()
+                    .includes(search.toLowerCase());
 
             const matchesCategory =
                 selectedCategory === "all" ||
@@ -70,207 +76,275 @@ export default function Shop() {
 
     }, [products, search, selectedCategory]);
 
-    // Product image helper
+    // Get primary image
     const getImage = (product) => {
-        if (product.image) return product.image;
 
-        if (product.images?.length > 0) {
-            return product.images[0].image;
-        }
+        const primaryImage =
+            product.images?.find((img) => img.is_primary) ||
+            product.images?.[0];
 
-        return null;
+        const image = primaryImage?.image || product.image;
+
+        if (!image) return null;
+
+        return image.startsWith("http")
+            ? image
+            : `${IMAGE_BASE_URL}${image}`;
+    };
+
+    const hasOffer = (product) => {
+        return (
+            product.offer_price &&
+            Number(product.offer_price) < Number(product.price)
+        );
+    };
+
+    const getFinalPrice = (product) => {
+        return hasOffer(product)
+            ? product.offer_price
+            : product.price;
     };
 
     return (
-        <div className="min-h-screen bg-[#fffaf5] text-[#75432f]">
+        <div className="shop-page">
 
             {/* SHOP HERO */}
-            <section className="bg-[#f5e6dc] px-6 py-16 text-center">
+            <section className="shop-hero">
+                <div className="shop-hero-content">
 
-                <h1 className="text-4xl md:text-5xl font-bold">
-                    Our Sweet Shop
-                </h1>
+                    <span className="shop-eyebrow">
+                        WELCOME TO SHA'S
+                    </span>
 
-                <p className="mt-5 max-w-2xl mx-auto text-[#805843]">
-                    Explore our delicious collection of treats
-                    and discover your next favourite.
-                </p>
+                    <h1>Our Sweet Shop</h1>
 
+                    <p>
+                        Explore our delicious collection of treats
+                        and discover your next favourite.
+                    </p>
+
+                </div>
             </section>
 
-            {/* SEARCH & FILTER */}
-            <section className="max-w-7xl mx-auto px-5 py-10">
+            {/* SHOP CONTENT */}
+            <section className="shop-container">
 
-                <div className="flex flex-col md:flex-row gap-4">
+                {/* SEARCH AND CATEGORY */}
+                <div className="shop-filter-bar">
 
-                    {/* SEARCH */}
-                    <input
-                        type="text"
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Search products..."
-                        className="flex-1 border border-[#eadfd5] rounded-xl px-5 py-3 outline-none focus:ring-2 focus:ring-[#75432f]"
-                    />
+                    <div className="shop-search-box">
 
-                    {/* CATEGORY */}
-                    <select
-                        value={selectedCategory}
-                        onChange={(e) =>
-                            setSelectedCategory(e.target.value)
-                        }
-                        className="border border-[#eadfd5] rounded-xl px-5 py-3 bg-white outline-none"
-                    >
-                        <option value="all">
-                            All Categories
-                        </option>
+                        <span className="shop-search-icon">
+                            🔍
+                        </span>
 
-                        {categories.map((category) => (
-                            <option
-                                key={category.id}
-                                value={category.id}
-                            >
-                                {category.name}
+                        <input
+                            type="text"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Search products..."
+                        />
+
+                    </div>
+
+                    <div className="shop-category-box">
+
+                        <select
+                            value={selectedCategory}
+                            onChange={(e) =>
+                                setSelectedCategory(e.target.value)
+                            }
+                        >
+                            <option value="all">
+                                All Categories
                             </option>
-                        ))}
-                    </select>
+
+                            {categories.map((category) => (
+                                <option
+                                    key={category.id}
+                                    value={category.id}
+                                >
+                                    {category.name}
+                                </option>
+                            ))}
+
+                        </select>
+
+                    </div>
 
                 </div>
 
-                {/* PRODUCTS */}
-                <div className="mt-10">
-
-                    {loading && (
-                        <p className="text-center py-16">
-                            Loading products...
+                {/* RESULTS */}
+                {!loading && !error && (
+                    <div className="shop-results-info">
+                        <p>
+                            Showing <strong>{filteredProducts.length}</strong> products
                         </p>
-                    )}
+                    </div>
+                )}
 
-                    {error && (
-                        <p className="text-center text-red-600 py-10">
-                            {error}
-                        </p>
-                    )}
+                {/* LOADING */}
+                {loading && (
+                    <div className="shop-status">
+                        <div className="shop-loader"></div>
+                        <p>Loading products...</p>
+                    </div>
+                )}
 
-                    {!loading && !error && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+                {/* ERROR */}
+                {error && (
+                    <div className="shop-error">
+                        <p>{error}</p>
 
-                            {filteredProducts.map((product) => {
+                        <button onClick={loadShop}>
+                            Try Again
+                        </button>
+                    </div>
+                )}
 
-                                const image = getImage(product);
+                {/* PRODUCT GRID */}
+                {!loading && !error && filteredProducts.length > 0 && (
 
-                                const hasOffer =
-                                    product.offer_price &&
-                                    Number(product.offer_price) <
-                                    Number(product.price);
+                    <div className="shop-product-grid">
 
-                                const finalPrice = hasOffer
-                                    ? product.offer_price
-                                    : product.price;
+                        {filteredProducts.map((product) => {
 
-                                return (
-                                    <div
-                                        key={product.id}
-                                        className="bg-white rounded-2xl overflow-hidden border border-[#eadfd5] shadow-sm hover:shadow-xl transition"
+                            const image = getImage(product);
+                            const offer = hasOffer(product);
+                            const finalPrice = getFinalPrice(product);
+
+                            return (
+
+                                <article
+                                    key={product.id}
+                                    className="shop-product-card"
+                                >
+
+                                    {/* PRODUCT IMAGE */}
+                                    <Link
+                                        to={`/product/${product.id}`}
+                                        className="shop-product-image"
                                     >
 
-                                        {/* IMAGE */}
-                                        <div className="relative h-64 bg-[#f5e6dc]">
-
-                                            {image ? (
-                                                <img
-                                                    src={image}
-                                                    alt={product.name}
-                                                    className="w-full h-full object-cover"
-                                                />
-                                            ) : (
-                                                <div className="h-full flex items-center justify-center text-6xl">
-                                                    🍰
-                                                </div>
-                                            )}
-
-                                            {hasOffer && (
-                                                <span className="absolute top-4 left-4 bg-rose-600 text-white text-xs font-bold px-3 py-2 rounded-full">
-                                                    OFFER
-                                                </span>
-                                            )}
-
-                                        </div>
-
-                                        {/* DETAILS */}
-                                        <div className="p-5">
-
-                                            <h3 className="text-lg font-bold">
-                                                {product.name}
-                                            </h3>
-
-                                            <p className="text-sm text-[#805843] mt-2 line-clamp-3">
-                                                {product.description}
-                                            </p>
-
-                                            {/* PRICE */}
-                                            <div className="flex items-center gap-3 mt-4">
-
-                                                <span className="text-xl font-bold">
-                                                    ₹{finalPrice}
-                                                </span>
-
-                                                {hasOffer && (
-                                                    <span className="text-gray-400 line-through">
-                                                        ₹{product.price}
-                                                    </span>
-                                                )}
-
+                                        {image ? (
+                                            <img
+                                                src={image}
+                                                alt={product.name}
+                                            />
+                                        ) : (
+                                            <div className="shop-image-placeholder">
+                                                🍰
                                             </div>
+                                        )}
 
-                                            {/* STOCK */}
-                                            {product.stock <= 0 && (
-                                                <p className="text-red-500 text-sm mt-3">
-                                                    Out of stock
-                                                </p>
+                                        {offer && (
+                                            <span className="shop-offer-badge">
+                                                SPECIAL OFFER
+                                            </span>
+                                        )}
+
+                                        {product.stock <= 0 && (
+                                            <span className="shop-stock-badge">
+                                                SOLD OUT
+                                            </span>
+                                        )}
+
+                                    </Link>
+
+                                    {/* PRODUCT DETAILS */}
+                                    <div className="shop-product-details">
+
+                                        <h3>
+                                            {product.name}
+                                        </h3>
+
+                                        <p className="shop-product-description">
+                                            {product.description}
+                                        </p>
+
+                                        {/* PRICE */}
+                                        <div className="shop-price-container">
+
+                                            <span className="shop-current-price">
+                                                ₹{finalPrice}
+                                            </span>
+
+                                            {offer && (
+                                                <span className="shop-original-price">
+                                                    ₹{product.price}
+                                                </span>
                                             )}
 
-                                            {/* ADD TO CART */}
-                                            <button
-                                                onClick={() => addToCart(product)}
-                                                disabled={
-                                                    product.stock <= 0 ||
-                                                    product.is_active === false
-                                                }
-                                                className="w-full mt-5 bg-[#75432f] text-white py-3 rounded-xl hover:bg-[#593222] transition disabled:bg-gray-400 disabled:cursor-not-allowed"
-                                            >
-                                                {product.stock <= 0
-                                                    ? "Out of Stock"
-                                                    : "Add to Cart"}
-                                            </button>
-
                                         </div>
+
+                                        {product.stock > 0 && (
+                                            <p className="shop-stock-info">
+                                                Available
+                                            </p>
+                                        )}
+
+                                        {/* VIEW DETAILS */}
+                                        <Link
+                                            to={`/product/${product.id}`}
+                                            className="shop-view-details"
+                                        >
+                                            View Details
+                                        </Link>
+
+                                        {/* ADD TO CART */}
+                                        <button
+                                            className="shop-add-to-cart"
+                                            onClick={() => addToCart(product)}
+                                            disabled={
+                                                product.stock <= 0 ||
+                                                product.is_active === false
+                                            }
+                                        >
+                                            {product.stock <= 0
+                                                ? "Out of Stock"
+                                                : product.is_active === false
+                                                    ? "Unavailable"
+                                                    : "Add to Cart"}
+                                        </button>
 
                                     </div>
-                                );
-                            })}
+
+                                </article>
+
+                            );
+                        })}
+
+                    </div>
+                )}
+
+                {/* EMPTY RESULTS */}
+                {!loading &&
+                    !error &&
+                    filteredProducts.length === 0 && (
+
+                        <div className="shop-empty-state">
+
+                            <div className="shop-empty-icon">
+                                🍰
+                            </div>
+
+                            <h3>No Products Found</h3>
+
+                            <p>
+                                Try another search or category.
+                            </p>
+
+                            <button
+                                onClick={() => {
+                                    setSearch("");
+                                    setSelectedCategory("all");
+                                }}
+                            >
+                                Clear Filters
+                            </button>
 
                         </div>
                     )}
-
-                    {!loading &&
-                        !error &&
-                        filteredProducts.length === 0 && (
-                            <div className="text-center py-16">
-                                <div className="text-5xl mb-4">
-                                    🍰
-                                </div>
-
-                                <h3 className="text-xl font-bold">
-                                    No Products Found
-                                </h3>
-
-                                <p className="mt-3 text-[#805843]">
-                                    Try another search or category.
-                                </p>
-                            </div>
-                        )}
-
-                </div>
 
             </section>
 

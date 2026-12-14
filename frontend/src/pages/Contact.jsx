@@ -1,13 +1,14 @@
 
 import { Link } from "react-router-dom";
+import "../styles/contact.css";
 
 export default function Contact() {
 
-    // Replace with your actual business phone number
+    // Business phone number
     const phoneNumber = "9495239959";
-
     const displayPhone = "+91 9495239959";
 
+    // WhatsApp enquiry message
     const whatsappMessage =
         "Hello Sha's! I would like to enquire about your products.";
 
@@ -15,98 +16,109 @@ export default function Contact() {
         `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
     return (
-        <div className="bg-[#fffaf5] text-[#75432f] min-h-screen">
+        <div className="contact-page">
 
-            {/* HERO */}
-            <section className="bg-[#f5e6dc] text-center px-6 py-16">
+            {/* HERO SECTION */}
+            <section className="contact-hero">
 
-                <h1 className="text-4xl md:text-5xl font-bold">
-                    Contact Sha's
-                </h1>
+                <span className="contact-eyebrow">
+                    WE'RE HERE TO HELP
+                </span>
 
-                <p className="max-w-2xl mx-auto mt-5 text-[#805843]">
-                    We'd love to hear from you.
-                    Contact us for product enquiries,
-                    orders and special occasions.
+                <h1>Contact Sha's</h1>
+
+                <p>
+                    We'd love to hear from you. Contact us for
+                    product enquiries, orders and special occasions.
+                    We're happy to help you find what you're looking for.
                 </p>
 
             </section>
 
             {/* CONTACT INFORMATION */}
-            <section className="max-w-6xl mx-auto px-6 py-16">
+            <section className="contact-info-section">
 
-                <div className="grid md:grid-cols-3 gap-8">
+                <div className="contact-grid">
 
-                    {/* PHONE */}
-                    <div className="bg-white rounded-2xl border border-[#eadfd5] p-8 text-center">
+                    {/* PHONE CARD */}
+                    <div className="contact-card">
 
-                        <div className="text-4xl mb-4">
-                            📞
+                        <div className="contact-icon">
+                            <span>📞</span>
                         </div>
 
-                        <h2 className="text-xl font-bold">
-                            Call Us
-                        </h2>
+                        <h2>Call Us</h2>
 
-                        <p className="mt-4 text-[#805843]">
-                            {displayPhone}
+                        <p>
+                            Speak directly with us for product
+                            enquiries and assistance.
                         </p>
+
+                        <div className="contact-detail">
+                            {displayPhone}
+                        </div>
 
                         <a
                             href={`tel:${phoneNumber}`}
-                            className="inline-block mt-6 bg-[#75432f] text-white px-6 py-3 rounded-full hover:bg-[#593222] transition"
+                            className="contact-button"
                         >
                             Call Now
                         </a>
 
                     </div>
 
-                    {/* WHATSAPP */}
-                    <div className="bg-white rounded-2xl border border-[#eadfd5] p-8 text-center">
+                    {/* WHATSAPP CARD */}
+                    <div className="contact-card">
 
-                        <div className="text-4xl mb-4">
-                            💬
+                        <div className="contact-icon">
+                            <span>💬</span>
                         </div>
 
-                        <h2 className="text-xl font-bold">
-                            WhatsApp
-                        </h2>
+                        <h2>WhatsApp</h2>
 
-                        <p className="mt-4 text-[#805843]">
-                            Contact us directly for enquiries.
+                        <p>
+                            Message us directly for enquiries,
+                            orders and product information.
                         </p>
+
+                        <div className="contact-detail">
+                            Quick & Easy Enquiry
+                        </div>
 
                         <a
                             href={whatsappLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-block mt-6 bg-green-600 text-white px-6 py-3 rounded-full hover:bg-green-700 transition"
+                            className="contact-button contact-whatsapp"
                         >
                             Chat on WhatsApp
                         </a>
 
                     </div>
 
-                    {/* LOCATION */}
-                    <div className="bg-white rounded-2xl border border-[#eadfd5] p-8 text-center">
+                    {/* LOCATION CARD */}
+                    <div className="contact-card">
 
-                        <div className="text-4xl mb-4">
-                            📍
+                        <div className="contact-icon">
+                            <span>📍</span>
                         </div>
 
-                        <h2 className="text-xl font-bold">
-                            Location
-                        </h2>
+                        <h2>Our Location</h2>
 
-                        <p className="mt-4 text-[#805843]">
-                            Wandoor, Kerala, India
+                        <p>
+                            Find us in Wandoor, Kerala.
+                            We're always happy to connect with you.
                         </p>
+
+                        <div className="contact-detail">
+                            Wandoor, Kerala, India
+                        </div>
 
                         <a
                             href="https://www.google.com/maps/search/?api=1&query=Wandoor+Kerala+India"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-block mt-6 bg-[#75432f] text-white px-6 py-3 rounded-full hover:bg-[#593222] transition"
+                            className="contact-button"
                         >
                             Find Us
                         </a>
@@ -117,26 +129,29 @@ export default function Contact() {
 
             </section>
 
-            {/* ENQUIRY */}
-            <section className="max-w-4xl mx-auto px-6 pb-16">
+            {/* ENQUIRY CTA */}
+            <section className="contact-cta-section">
 
-                <div className="bg-[#f5e6dc] rounded-3xl p-10 text-center">
+                <div className="contact-cta">
 
-                    <h2 className="text-3xl font-bold">
-                        Have a Sweet Enquiry?
-                    </h2>
+                    <span className="contact-eyebrow">
+                        HAVE A QUESTION?
+                    </span>
 
-                    <p className="mt-5 leading-8 text-[#805843]">
+                    <h2>Have a Sweet Enquiry?</h2>
+
+                    <p>
                         Need a product, want to place an order,
-                        or have a question? Contact us directly
-                        and we'll be happy to assist you.
+                        or have a question? Get in touch with us.
+                        We're here to make your shopping experience
+                        simple, enjoyable and memorable.
                     </p>
 
                     <Link
                         to="/shop"
-                        className="inline-block mt-8 bg-[#75432f] text-white px-8 py-3 rounded-full hover:bg-[#593222] transition"
+                        className="contact-cta-button"
                     >
-                        Explore Products
+                        Explore Our Shop
                     </Link>
 
                 </div>
